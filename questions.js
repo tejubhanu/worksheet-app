@@ -1,298 +1,294 @@
-// Marty's Worksheet — Mission 7: Bolt & the Archive of Forgotten Tools
+// Marty's Worksheet — Mission 8: Bolt & the Deep Sea Station
 // Drop-in replacement for questions.js in worksheet-app
-// Story: Deep under the Moon Base sits the Archive, where every tool
-// Marty ever mastered is kept. A dust storm has scrambled the vaults.
-// Each room restores one forgotten skill family, chosen from the
-// 2026-11-25 concept cheat-sheet analysis of all 877 questions in the
-// repo's git history: fractions / decimals / percent, geometry beyond
-// perimeter, data & probability, the classic logic puzzles (Sudoku,
-// Knights & Knaves, Mastermind, nonograms, Minesweeper), and science
-// fair-test thinking — the areas practiced least or longest ago.
-// Two genuine firsts for the app: area of a triangle, and angles on a
-// straight line. Same rules as Missions 3-6: no per-question help field
-// anywhere in this file, short 'Tool' lines, explanations for Review.
+// Story: Bolt descends to a research station on the ocean floor.
+// Depth below the surface is written with negative numbers, which makes
+// this the perfect home for the next frontiers from the 2026-11-25
+// cheat-sheet analysis: adding/subtracting negatives as real operations,
+// fraction MULTIPLICATION, formal ratio & proportion, angles around a
+// point, parallelogram area, 2-digit divisors, and probability with
+// sample spaces (coins, dice, spinners). Triangle area, straight-line
+// angles and percent-of-a-quantity return for a second round.
+// Same rules as Missions 3-7: no per-question help field anywhere in
+// this file, short 'Tool' lines, explanations for Review.
 
 const missionConfig = {
-    themeTitle: "🗝️ Bolt & the Archive of Forgotten Tools",
-    themeColor: "linear-gradient(135deg, #b45309 0%, #0f172a 50%, #7c3aed 100%)",
-    themeIcon: "🗝️",
+    themeTitle: "🌊 Bolt & the Deep Sea Station",
+    themeColor: "linear-gradient(135deg, #082f49 0%, #0e7490 55%, #22d3ee 100%)",
+    themeIcon: "🌊",
     showStreakCounter: true,
     streakCounter: true,
     enableStreakBonus: true,
     streakThreshold: 3,
     questions: [
-        // --- VAULT 1: FRACTIONS (Questions 1 - 5) ---
+        // --- LAB 1: BELOW ZERO (Questions 1 - 5) ---
         {
             type: "text",
-            question: "<b>Tool: Fraction-of-a-Set Cutter</b><br><i>How it works:</i> To find a fraction of a set, divide the set by the denominator to get one part, then multiply by the numerator.<br><br><b>Mission:</b> The Archive stores 40 ancient scrolls. Marty unrolls 3/5 of them. How many scrolls does he unroll?",
-            answer: "24",
-            explanation: "One fifth of 40 is 40 / 5 = 8. Three fifths is 3 x 8 = 24 scrolls."
+            question: "<b>Tool: Depth Dial</b><br><i>How it works:</i> Depths below the surface are negative numbers. Rising ADDS to the depth number; sinking makes it more negative.<br><br><b>Mission:</b> Bolt's submarine sits at -30 metres. It rises 12 metres. What is its new depth? (Type it with the minus sign, like -18)",
+            answer: "-18",
+            explanation: "-30 + 12 = -18. Rising 12 metres from 30 down leaves him 18 metres below the surface."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Temperature Dropper</b><br><i>How it works:</i> A temperature DROP below zero keeps going in the negative direction: -8 and 5 colder is not -3, it is further from zero.<br><br><b>Mission:</b> The water outside the station is -8 degrees. Overnight it gets 5 degrees colder. What is the new temperature?",
+            answer: "-13",
+            explanation: "-8 - 5 = -13 degrees. Colder means further below zero."
         },
         {
             type: "mcq",
-            question: "<b>Tool: Equivalent Fraction Lens</b><br><i>How it works:</i> Fractions are equivalent when you multiply (or divide) the top AND bottom by the same number — the amount stays identical, only the slicing changes.<br><br><b>Mission:</b> Which fraction is EXACTLY equal to 2/3?",
-            options: ["4/6", "3/4", "2/6", "5/8"],
-            answer: "4/6",
-            explanation: "2/3 with top and bottom doubled is 4/6. The others are all different amounts: 3/4 and 5/8 are bigger or smaller slices, and 2/6 is only 1/3."
+            question: "<b>Tool: Negative Comparator</b><br><i>How it works:</i> With negative numbers, the one FURTHER from zero is SMALLER — the opposite of positives. -9 is less than -4, even though 9 beats 4.<br><br><b>Mission:</b> Two depth gauges read -9 degrees and -4 degrees. Which reading is COLDER?",
+            options: ["-9", "-4", "They are equal"],
+            answer: "-9",
+            explanation: "-9 is further below zero than -4, so -9 is colder (and smaller)."
         },
         {
-            type: "mcq",
-            question: "<b>Tool: Fraction Comparator</b><br><i>How it works:</i> To compare fractions with different denominators, reslice them to a common denominator: sixths and quarters both fit into twelfths.<br><br><b>Mission:</b> Two vault doors are partly open: one is 5/6 open, the other is 3/4 open. Which door is open WIDER?",
-            options: ["5/6", "3/4", "They are equal"],
-            answer: "5/6",
-            explanation: "In twelfths: 5/6 = 10/12 and 3/4 = 9/12. 10/12 is wider, so the 5/6 door wins."
+            type: "text",
+            question: "<b>Tool: Depth Trip Tracker</b><br><i>How it works:</i> Chain the moves in order, updating the depth after each one: sink = subtract, rise = add.<br><br><b>Mission:</b> A probe starts at -6 metres. It sinks 9 metres, then rises 4 metres. Where does it end?",
+            answer: "-11",
+            explanation: "-6 - 9 = -15, then -15 + 4 = -11 metres."
         },
         {
-            type: "mcq",
-            question: "<b>Tool: Fraction Adder — Quarters</b><br><i>How it works:</i> Before adding fractions, reslice to a common denominator. A half is the same as 2 quarters.<br><br><b>Mission:</b> Bolt pours 1/2 a litre of coolant, then another 1/4 litre. How much coolant in total?",
-            options: ["3/4", "2/6", "1/4", "3/6"],
-            answer: "3/4",
-            explanation: "1/2 = 2/4. Then 2/4 + 1/4 = 3/4 of a litre."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Fraction Adder — Sixths</b><br><i>How it works:</i> Same move, different slices: thirds reslice neatly into sixths, because 6 is a multiple of 3.<br><br><b>Mission:</b> A rope is built from two pieces: 2/3 of a metre and 1/6 of a metre. How long is the rope in total?",
-            options: ["3/9", "5/6", "2/9", "1/2"],
-            answer: "5/6",
-            explanation: "2/3 = 4/6. Then 4/6 + 1/6 = 5/6 of a metre."
+            type: "text",
+            question: "<b>Tool: Distance Between Negatives</b><br><i>How it works:</i> The gap between two negative numbers is found by counting from one to the other on the number line — or subtracting and taking the positive size.<br><br><b>Mission:</b> One fish swims at -3 metres and another at -11 metres. How many metres apart are they vertically?",
+            answer: "8",
+            explanation: "From -11 up to -3 is 8 steps on the number line, so they are 8 metres apart."
         },
 
-        // --- VAULT 2: PERCENT & DECIMALS (Questions 6 - 10) ---
+        // --- LAB 2: FRACTION MULTIPLIER (Questions 6 - 10) ---
         {
-            type: "text",
-            question: "<b>Tool: Percent Splitter</b><br><i>How it works:</i> Awkward percents split into friendly ones: 15% = 10% + 5%. And 5% is always half of 10%.<br><br><b>Mission:</b> The Archive's tax bot charges 15% of 80 gold coins. How many coins does it charge?",
-            answer: "12",
-            explanation: "10% of 80 is 8. 5% is half of that: 4. 15% = 8 + 4 = 12 coins."
+            type: "mcq",
+            question: "<b>Tool: NEW — Fraction of a Fraction</b><br><i>How it works:</i> 'Of' means multiply, and fractions multiply straight across: tops with tops, bottoms with bottoms. Half of a quarter is a smaller piece than either.<br><br><b>Mission:</b> Marty eats 1/2 of the 1/4 of a pizza that was left. What fraction of the WHOLE pizza did he eat?",
+            options: ["1/8", "2/4", "1/6", "3/4"],
+            answer: "1/8",
+            explanation: "1/2 x 1/4 = 1/8. Half of a quarter-slice is an eighth of the whole pizza."
         },
         {
             type: "text",
-            question: "<b>Tool: Sale Price Calculator</b><br><i>How it works:</i> A discount of 25% means: find 25% of the price, then SUBTRACT it. What you pay is the other 75%.<br><br><b>Mission:</b> A game in the Archive gift shop costs 60 coins, with 25% off today. What is the sale price?",
-            answer: "45",
-            explanation: "25% of 60 is 15. Sale price: 60 - 15 = 45 coins."
+            question: "<b>Tool: Fraction Times a Whole</b><br><i>How it works:</i> Multiplying a fraction by a whole number is the same 'of a set' move as before: divide by the denominator, multiply by the numerator — it is just written as a multiplication now.<br><br><b>Mission:</b> The station has 12 oxygen tanks and 2/3 of them are full. How many full tanks is that? (Work out 2/3 x 12)",
+            answer: "8",
+            explanation: "12 / 3 = 4 per third, and 2 x 4 = 8 full tanks."
         },
         {
             type: "mcq",
-            question: "<b>Tool: Decimal Comparator</b><br><i>How it works:</i> Compare decimals place by place from the left. Padding with zeros helps: 0.7 is the same as 0.70, and 70 hundredths beats 65 hundredths.<br><br><b>Mission:</b> Two fuel gauges read 0.7 and 0.65. Which gauge shows MORE fuel?",
-            options: ["0.7", "0.65", "0.07", "0.6"],
-            answer: "0.7",
-            explanation: "0.7 = 0.70, which is more than 0.65. The longer decimal is not always the bigger one!"
+            question: "<b>Tool: Third of a Third</b><br><i>How it works:</i> Straight across again: 1/3 x 1/3 multiplies the denominators 3 x 3.<br><br><b>Mission:</b> What is 1/3 x 1/3?",
+            options: ["1/9", "2/3", "1/6", "2/6"],
+            answer: "1/9",
+            explanation: "1 x 1 = 1 on top, 3 x 3 = 9 on the bottom: 1/9."
         },
         {
-            type: "text",
-            question: "<b>Tool: Decimal Money Adder</b><br><i>How it works:</i> Line up the decimal points and add like normal money: dollars with dollars, cents with cents.<br><br><b>Mission:</b> Marty buys an Archive map for $3.75 and a key ring for $2.50. How much does he spend in total? (Type just the number, like 6.25)",
-            answer: "6.25",
-            explanation: "3.75 + 2.50 = 6.25 dollars."
+            type: "mcq",
+            question: "<b>Tool: Multiply and Simplify</b><br><i>How it works:</i> Multiply straight across first, then simplify the answer like any fraction: 6/15 has a common factor of 3.<br><br><b>Mission:</b> What is 2/3 x 3/5, in its simplest form?",
+            options: ["2/5", "5/8", "1/2", "6/8"],
+            answer: "2/5",
+            explanation: "2/3 x 3/5 = 6/15, and 6/15 simplifies (divide top and bottom by 3) to 2/5."
         },
         {
-            type: "text",
-            question: "<b>Tool: Fraction-to-Percent Dial</b><br><i>How it works:</i> Percent means 'out of 100', and some fractions convert on sight: 1/2 = 50%, and 1/4 is half of that.<br><br><b>Mission:</b> A spinner lands on red exactly 1/4 of the time. What percent of the time is that?",
-            answer: "25",
-            explanation: "1/4 of 100% is 25%. The spinner lands on red 25% of the time."
+            type: "mcq",
+            question: "<b>Tool: Fraction Product Check</b><br><i>How it works:</i> Same straight-across rule — and notice the answer is SMALLER than both starting fractions. Multiplying two proper fractions always shrinks.<br><br><b>Mission:</b> What is 3/4 x 1/2?",
+            options: ["3/8", "4/6", "1/2", "3/4"],
+            answer: "3/8",
+            explanation: "3 x 1 = 3 on top, 4 x 2 = 8 on the bottom: 3/8."
         },
 
-        // --- VAULT 3: GEOMETRY WORKSHOP (Questions 11 - 15) ---
+        // --- LAB 3: RATIO & PROPORTION BAY (Questions 11 - 15) ---
         {
-            type: "text",
-            question: "<b>Tool: NEW — Triangle Area Cutter</b><br><i>How it works:</i> A triangle is exactly HALF of its rectangle. So: area = (base x height) / 2. Cut the rectangle in half, keep one piece.<br><br><b>Mission:</b> An Archive warning flag is a triangle with base 8 cm and height 6 cm. What is its area in square cm?",
-            answer: "24",
-            explanation: "8 x 6 = 48 for the full rectangle, and the triangle is half of it: 48 / 2 = 24 square cm."
+            type: "mcq",
+            question: "<b>Tool: NEW — Ratio Simplifier</b><br><i>How it works:</i> A ratio compares two amounts, like 6 red fish to 9 blue fish. It simplifies exactly like a fraction: divide both sides by the same number.<br><br><b>Mission:</b> A reef has 6 red fish and 9 blue fish. What is the ratio of red to blue in its simplest form?",
+            options: ["2:3", "3:2", "6:9", "1:3"],
+            answer: "2:3",
+            explanation: "Divide both sides by 3: 6:9 becomes 2:3."
         },
         {
             type: "text",
-            question: "<b>Tool: NEW — Straight-Line Angles</b><br><i>How it works:</i> Angles sitting on a straight line always add to 180 degrees — a half-turn. If you know one, the other is 180 minus it.<br><br><b>Mission:</b> A laser beam bounces off a mirror on a straight shelf. One angle measures 65 degrees. What is the angle next to it on the same straight line?",
-            answer: "115",
-            explanation: "180 - 65 = 115 degrees."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Volume Vault</b><br><i>How it works:</i> The volume of a box is length x width x height — how many unit cubes fit inside.<br><br><b>Mission:</b> An Archive crate measures 5 units long, 3 units wide and 2 units high. What is its volume?",
+            question: "<b>Tool: Unit Rate Finder</b><br><i>How it works:</i> A unit rate is the amount for ONE of something: total divided by the count. It lets you compare speeds and prices fairly.<br><br><b>Mission:</b> Bolt's scooter travels 120 metres in 4 seconds. How many metres does it travel in ONE second?",
             answer: "30",
-            explanation: "5 x 3 x 2 = 30 cubic units."
+            explanation: "120 / 4 = 30 metres per second."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Map Scale Reader</b><br><i>How it works:</i> A scale is a proportion: every 1 cm on the map stands for the same real distance. Multiply the map distance by the scale value.<br><br><b>Mission:</b> On the station map, 1 cm stands for 5 km of ocean. The wreck is 7 cm away on the map. How far is it really?",
+            options: ["35", "12", "30", "40"],
+            answer: "35",
+            explanation: "7 x 5 = 35 km."
         },
         {
             type: "text",
-            question: "<b>Tool: Symmetry Scanner</b><br><i>How it works:</i> A regular polygon has exactly as many lines of symmetry as it has sides — every vertex and every side-midpoint gives one fold line.<br><br><b>Mission:</b> How many lines of symmetry does a regular hexagon have?",
-            answer: "6",
-            explanation: "A regular hexagon has 6 sides, so it has 6 lines of symmetry."
+            question: "<b>Tool: Proportion Solver</b><br><i>How it works:</i> In a fair proportion, find the price of ONE first, then scale up to any amount.<br><br><b>Mission:</b> Three dive tickets cost 18 coins. At the same rate, how many coins do 5 tickets cost?",
+            answer: "30",
+            explanation: "One ticket: 18 / 3 = 6 coins. Five tickets: 5 x 6 = 30 coins."
         },
         {
             type: "text",
-            question: "<b>Tool: Area-or-Perimeter Decider</b><br><i>How it works:</i> Covering a surface (carpet, paint, tiles) needs AREA: length x width. Edging or fencing needs PERIMETER. Read what the job actually is before calculating.<br><br><b>Mission:</b> Marty is carpeting a rectangular Archive room that is 6 m by 4 m. How many square metres of carpet does he need?",
-            answer: "24",
-            explanation: "Carpet covers the floor, so it is area: 6 x 4 = 24 square metres. (The perimeter, 20 m, would be the skirting board instead!)"
-        },
-
-        // --- VAULT 4: DATA & PROBABILITY (Questions 16 - 20) ---
-        {
-            type: "text",
-            question: "<b>Tool: Mean Machine</b><br><i>How it works:</i> The mean is the total shared out equally: add everything, then divide by how many values there are.<br><br><b>Mission:</b> Bolt's five daily step counts (in thousands) are 4, 8, 6, 10 and 7. What is the mean?",
-            answer: "7",
-            explanation: "Total: 4 + 8 + 6 + 10 + 7 = 35. Shared among 5 days: 35 / 5 = 7."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Median Finder — Even Set</b><br><i>How it works:</i> Sort the values first. With an EVEN count, the median is the halfway point between the two middle values.<br><br><b>Mission:</b> Four Archive doors have code lengths 14, 6, 22 and 10. What is the median code length?",
+            question: "<b>Tool: Ratio Sharing</b><br><i>How it works:</i> To share in a ratio, add the parts to find the size of ONE part, then give out the parts.<br><br><b>Mission:</b> Marty and Bolt share 20 shells in the ratio 3:2 (Marty gets 3 parts, Bolt gets 2). How many shells does Marty get?",
             answer: "12",
-            explanation: "Sorted: 6, 10, 14, 22. The middle two are 10 and 14, and halfway between them is 12."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Mode Spotter</b><br><i>How it works:</i> The mode is the value that appears MOST often. Count each value before deciding.<br><br><b>Mission:</b> The Archive log shows daily visitor counts: 2, 5, 5, 8, 5, 9. What is the mode?",
-            answer: "5",
-            explanation: "5 appears three times — more than any other value. The mode is 5."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Bar Graph Reader</b><br><i>How it works:</i> Read each bar's value off the graph first, write them down, and only then do the maths the question asks for.<br><br><b>Mission:</b> A bar graph of favourite Archive exhibits shows: Robots 12 votes, Space 9 votes, Dinosaurs 15 votes, Oceans 4 votes. How many MORE votes did Dinosaurs get than Oceans?",
-            answer: "11",
-            explanation: "Dinosaurs 15 - Oceans 4 = 11 more votes."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Probability Simplifier</b><br><i>How it works:</i> Probability = (winning outcomes) / (total outcomes) — then simplify the fraction, just like any other.<br><br><b>Mission:</b> A bag holds 5 red, 3 blue and 2 green marbles (10 in total). Marty picks one without looking. What is the probability it is red, as a simplified fraction?",
-            options: ["1/2", "1/5", "3/10", "2/10"],
-            answer: "1/2",
-            explanation: "5 red out of 10 total is 5/10, which simplifies to 1/2."
+            explanation: "Total parts: 3 + 2 = 5. One part: 20 / 5 = 4 shells. Marty's 3 parts: 3 x 4 = 12 shells."
         },
 
-        // --- VAULT 5: LOGIC CLASSICS I — GRIDS (Questions 21 - 25) ---
+        // --- LAB 4: PERCENT POWER PLANT — ROUND 2 (Questions 16 - 20) ---
         {
             type: "text",
-            question: "<b>Tool: Mini-Sudoku — First Cell</b><br><i>How it works:</i> In 4x4 Sudoku every row, column and 2x2 box must contain 1, 2, 3 and 4 exactly once. A cell's number is forced by what its row is missing. The grid: Row 1: 1, _, 3, 4. Row 2: _, 4, 1, 2. Row 3: 2, 1, _, 3. Row 4: 4, 3, 2, _.<br><br><b>Mission:</b> What number belongs in Row 1, second position?",
-            answer: "2",
-            explanation: "Row 1 already has 1, 3 and 4, so the only missing number is 2. (Its column agrees: 2, 4, 1, 3 uses each number once.)"
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Mini-Sudoku — Last Cell</b><br><i>How it works:</i> Same grid: Row 1: 1, 2, 3, 4. Row 2: _, 4, 1, 2. Row 3: 2, 1, _, 3. Row 4: 4, 3, 2, _. Work on the bottom row this time.<br><br><b>Mission:</b> What number belongs in Row 4, fourth position — the very last cell of the grid?",
-            answer: "1",
-            explanation: "Row 4 has 4, 3 and 2, so it is missing 1. Its column (4, 2, 3, 1) confirms it."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Nonogram Counter</b><br><i>How it works:</i> In a nonogram, row clues say how many squares in that row are filled in. The total filled squares in the picture is just the clues added together.<br><br><b>Mission:</b> A 3x3 nonogram has row clues: Row 1 fills 3 squares, Row 2 fills 1 square (the middle one), Row 3 fills 3 squares. How many squares are filled in the whole picture?",
-            answer: "7",
-            explanation: "3 + 1 + 3 = 7 filled squares. (The picture is a plus-sign / cross shape.)"
+            question: "<b>Tool: Double-Ten Percent</b><br><i>How it works:</i> 20% is just 10% twice. Find 10% (divide by 10), then double it.<br><br><b>Mission:</b> What is 20% of 60?",
+            answer: "12",
+            explanation: "10% of 60 is 6. Double it: 20% is 12."
         },
         {
             type: "mcq",
-            question: "<b>Tool: Pet Grid Deduction</b><br><i>How it works:</i> Match each person to one pet, using every clue and crossing off what each clue rules out. Three friends — Ana, Ben and Cy — have a cat, a dog and a fish, one each.<br><br><b>Mission:</b> Clues: Ben's pet can swim. Ana's pet does not bark. Who has the DOG?",
-            options: ["Ana", "Ben", "Cy"],
-            answer: "Cy",
-            explanation: "Ben's pet swims, so Ben has the fish. Ana's pet does not bark, and the fish is taken, so Ana has the cat. That leaves the dog for Cy."
+            question: "<b>Tool: 75% as Three Quarters</b><br><i>How it works:</i> 75% is the percent twin of the fraction 3/4. When a percent matches a friendly fraction, use the fraction.<br><br><b>Mission:</b> The station batteries are at 75% of their 40-unit capacity. How many units is that?",
+            options: ["30", "25", "35", "75"],
+            answer: "30",
+            explanation: "75% = 3/4, and 3/4 of 40 is 30 units."
         },
         {
             type: "text",
-            question: "<b>Tool: Minesweeper Logic</b><br><i>How it works:</i> A Minesweeper clue number counts the mines touching that square — exactly that many, no more, no fewer.<br><br><b>Mission:</b> A clue square shows the number 2. It touches exactly three squares: P, Q and R. Square Q is opened and is SAFE. How many mines are hidden among squares P and R?",
-            answer: "2",
-            explanation: "The clue demands exactly 2 mines among P, Q and R. Q is safe, so both mines must be P and R: 2 mines."
+            question: "<b>Tool: Half-of-Ten Percent</b><br><i>How it works:</i> 5% is half of 10% — the same split the Percent Splitter used in the Archive, on a bigger number.<br><br><b>Mission:</b> What is 5% of 200?",
+            answer: "10",
+            explanation: "10% of 200 is 20, and half of that is 10."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Percent Remaining</b><br><i>How it works:</i> Using 35% means 65% remains. Find the percent of the amount that is LEFT, not the part used.<br><br><b>Mission:</b> A power cell holds 200 units. The station uses 35% of it. How many units REMAIN?",
+            answer: "130",
+            explanation: "35% of 200 is 70 used. Remaining: 200 - 70 = 130 units."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Ten Percent Off</b><br><i>How it works:</i> A 10% discount is the friendliest sale maths there is: knock off one tenth (divide by 10) and subtract.<br><br><b>Mission:</b> A waterproof torch costs 90 coins, on sale at 10% off. What is the sale price?",
+            answer: "81",
+            explanation: "10% of 90 is 9. Sale price: 90 - 9 = 81 coins."
         },
 
-        // --- VAULT 6: LOGIC CLASSICS II — TRUTH, LIES & CODES (Questions 26 - 30) ---
+        // --- LAB 5: ANGLES & SHAPES WORKSHOP (Questions 21 - 25) ---
         {
-            type: "mcq",
-            question: "<b>Tool: Knights & Knaves</b><br><i>How it works:</i> On this island, Knights always tell the truth and Knaves always lie. Test each possibility and keep the one that does not contradict itself.<br><br><b>Mission:</b> Bot A says: 'Bot B always lies.' Bot B says: 'Bot A and I are the same type.' Is Bot B a Knight (truth-teller) or a Knave (liar)?",
-            options: ["Knight", "Knave"],
-            answer: "Knave",
-            explanation: "Suppose B were a Knight: then 'we are the same type' is true, making A a Knight too — but then A's claim 'B always lies' would be false, a contradiction. So B is a Knave: his statement is false, they are different types, A is a Knight, and A's claim checks out."
+            type: "text",
+            question: "<b>Tool: NEW — Angles Around a Point</b><br><i>How it works:</i> Angles that meet at one point make a full turn: they always add to 360 degrees. A straight line was a half-turn (180); this is the whole spin.<br><br><b>Mission:</b> Bolt's sonar sweeps around a point in four angles: 100, 90, 60 and one unknown. What is the unknown angle?",
+            answer: "110",
+            explanation: "100 + 90 + 60 = 250. Full turn: 360 - 250 = 110 degrees."
         },
         {
             type: "mcq",
-            question: "<b>Tool: Mastermind Code Breaker</b><br><i>How it works:</i> Each guess gets feedback: how many digits are correct AND in the right place, or correct but in the wrong place. Combine ALL the feedback before deciding. The secret is a 2-digit code with different digits.<br><br><b>Mission:</b> Guess 4-9: one digit correct, right place. Guess 9-7: one digit correct, right place. Guess 7-4: BOTH digits correct, both in the wrong place. What is the code?",
-            options: ["47", "74", "49", "97"],
-            answer: "47",
-            explanation: "The third guess proves both 4 and 7 are in the code, swapped — so the code must be 47. The other feedback agrees: 4 is in its right place in guess 1, and 7 is in its right place in guess 2."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Counterexample Hunter</b><br><i>How it works:</i> A statement claiming 'ALL' of something is true can be destroyed by ONE single counterexample — one case where it fails.<br><br><b>Mission:</b> An Archive tablet claims: 'ALL prime numbers are odd.' Which number is a counterexample that disproves it?",
-            options: ["2", "9", "15", "21"],
-            answer: "2",
-            explanation: "2 is prime (its only factors are 1 and 2) but it is EVEN — one counterexample is enough to break an 'all' claim. (9, 15 and 21 are odd but not prime, so they say nothing about the claim.)"
+            question: "<b>Tool: Straight Line Return</b><br><i>How it works:</i> The Archive rule again: angles on a straight line add to 180. This time the known angle is not a round number.<br><br><b>Mission:</b> Two angles sit on a straight line. One is 38 degrees. What is the other?",
+            options: ["142", "152", "138", "42"],
+            answer: "142",
+            explanation: "180 - 38 = 142 degrees."
         },
         {
             type: "text",
-            question: "<b>Tool: Picture Equations</b><br><i>How it works:</i> Each symbol stands for one number, the same number everywhere. Solve the line you CAN solve first, then carry that value into the next line.<br><br><b>Mission:</b> STAR + STAR = 10. STAR + MOON = 12. What number is MOON?",
-            answer: "7",
-            explanation: "STAR + STAR = 10 means STAR = 5. Then 5 + MOON = 12, so MOON = 7."
+            question: "<b>Tool: Triangle Area — Bigger</b><br><i>How it works:</i> Still half the rectangle: (base x height) / 2. Watch for the rectangle product being an odd-looking number — halve carefully.<br><br><b>Mission:</b> A triangular sail has base 12 m and height 5 m. What is its area in square metres?",
+            answer: "30",
+            explanation: "12 x 5 = 60, and half of that is 30 square metres."
         },
-        {
-            type: "mcq",
-            question: "<b>Tool: Chain Deduction — Race Order</b><br><i>How it works:</i> Stack every 'before' clue into one chain before answering anything.<br><br><b>Mission:</b> Four racers finish a Moon Base race. Zed finished before Pax. Pax finished before Rho. Rho finished before Uma. Who finished SECOND?",
-            options: ["Zed", "Pax", "Rho", "Uma"],
-            answer: "Pax",
-            explanation: "The full chain is Zed, then Pax, then Rho, then Uma. Second place is Pax."
-        },
-
-        // --- VAULT 7: SCIENCE LAB — FAIR TESTS (Questions 31 - 35) ---
-        {
-            type: "mcq",
-            question: "<b>Tool: Fair Test Checker</b><br><i>How it works:</i> A test is only FAIR if exactly ONE thing changes at a time. If two things change, you can never know which one caused the result.<br><br><b>Mission:</b> Priya tests whether more light makes plants grow taller. Her sunny plant also got MORE water than her shady plant. Can she conclude that light caused the height difference?",
-            options: ["Yes", "No"],
-            answer: "No",
-            explanation: "Two things changed — light AND water — so the test is unfair. The extra water might be the real cause."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Independent Variable Spotter</b><br><i>How it works:</i> The independent variable is the ONE thing the experimenter changes on purpose. Everything else is kept the same.<br><br><b>Mission:</b> Marty tests which brand of paper towel absorbs the most water, using the same amount of water and the same size of towel piece every time. What is the independent variable — the thing he changes on purpose?",
-            options: ["The towel brand", "The amount of water", "The size of the puddle", "The table"],
-            answer: "The towel brand",
-            explanation: "The brand is what he deliberately changes. The water amount and towel size are kept the same to keep the test fair."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Evidence Judge</b><br><i>How it works:</i> Predictions are guesses; fair-test results are evidence. When the evidence disagrees with a prediction again and again, the prediction falls — no matter how much you liked it.<br><br><b>Mission:</b> Marty predicts the red car is faster than the blue car. In 10 fair tests, the blue car wins 8 times. What should he conclude?",
-            options: ["The prediction was not supported", "The red car is definitely faster", "The tests must have been unfair", "One more test will prove red is faster"],
-            answer: "The prediction was not supported",
-            explanation: "Eight out of ten fair results point the same way: the evidence does not support the prediction. Good scientists update."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Keep-It-The-Same Checklist</b><br><i>How it works:</i> Everything that is NOT the independent variable must be kept identical across tests, or the comparison means nothing.<br><br><b>Mission:</b> Bolt tests which surface makes a ball bounce highest: wood, carpet or tile. What must stay the SAME in every drop?",
-            options: ["The ball and the drop height", "The surface", "The bounce height", "The colour of the room"],
-            answer: "The ball and the drop height",
-            explanation: "The surface is the variable being tested. The ball and the height it drops from must stay identical, or a higher bounce might just mean a higher drop."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Results Reader</b><br><i>How it works:</i> Conclusions must come from the RESULTS TABLE, not from what you hoped would win. Read the numbers, then speak.<br><br><b>Mission:</b> In Bolt's fair tests, a toy car travelled: 55 cm on wood, 30 cm on carpet, 48 cm on tile. Which surface let the car travel farthest?",
-            options: ["Wood", "Carpet", "Tile"],
-            answer: "Wood",
-            explanation: "55 cm on wood is the biggest distance in the results, so wood let the car travel farthest."
-        },
-
-        // --- VAULT 8: THE GRAND GAUNTLET FINALE (Questions 36 - 40) ---
         {
             type: "text",
-            question: "<b>Gauntlet Lock 1: Percent + Subtraction</b><br><i>How it works:</i> Combine the Archive's tools in order: first the percent (split it into 10% + 5%), then the plain subtraction.<br><br><b>Mission:</b> Bolt's power tank holds 80 units. He spends 15% of it opening the Gauntlet door, then 8 more units on the lights. How many units remain?",
+            question: "<b>Tool: NEW — Parallelogram Area</b><br><i>How it works:</i> A parallelogram (a slanted rectangle) has area base x height — NO halving. It is a triangle's close cousin, and mixing the two rules up is the classic trap.<br><br><b>Mission:</b> A slanted station window is a parallelogram with base 7 m and height 4 m. What is its area in square metres?",
+            answer: "28",
+            explanation: "7 x 4 = 28 square metres. No halving — that rule belongs to triangles only."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: The Third Angle</b><br><i>How it works:</i> A triangle's three angles always add to 180 degrees, so the missing one is 180 minus the two you know.<br><br><b>Mission:</b> A triangle has angles of 55 degrees and 65 degrees. What is the third angle?",
             answer: "60",
-            explanation: "15% of 80 is 12 (10% = 8, 5% = 4). Then 80 - 12 - 8 = 60 units remain."
+            explanation: "55 + 65 = 120, and 180 - 120 = 60 degrees."
+        },
+
+        // --- LAB 6: DIVISION DOCK (Questions 26 - 30) ---
+        {
+            type: "mcq",
+            question: "<b>Tool: Two-Digit Divisor — Twelves</b><br><i>How it works:</i> Dividing by a 2-digit number uses the same times-table knowledge backwards: how many 12s live in 96?<br><br><b>Mission:</b> What is 96 divided by 12?",
+            options: ["8", "7", "9", "12"],
+            answer: "8",
+            explanation: "8 x 12 = 96, so 96 / 12 = 8."
         },
         {
             type: "text",
-            question: "<b>Gauntlet Lock 2: The Big Flag</b><br><i>How it works:</i> Triangle area again — half of the rectangle — with bigger numbers this time.<br><br><b>Mission:</b> The Archive's ceremonial flag is a triangle with base 10 m and height 8 m. What is its area in square metres?",
-            answer: "40",
-            explanation: "10 x 8 = 80 for the rectangle; the triangle is half: 80 / 2 = 40 square metres."
-        },
-        {
-            type: "mcq",
-            question: "<b>Gauntlet Lock 3: Exactly One True</b><br><i>How it works:</i> Three boxes, one prize, and EXACTLY ONE of the three statements is true. Test each possible prize position and count the true statements.<br><br><b>Mission:</b> Box X says: 'The prize is not in X.' Box Y says: 'The prize is in X.' Box Z says: 'The prize is not in Z.' Exactly one statement is true. Which box holds the prize?",
-            options: ["Box X", "Box Y", "Box Z"],
-            answer: "Box Z",
-            explanation: "If the prize were in X, both Y's and Z's statements would be true (2 trues — too many). If in Y, X's and Z's would be true (2 again). If in Z: X's statement is true, Y's is false, Z's is false — exactly one true. The prize is in Box Z."
+            question: "<b>Tool: Two-Digit Divisor — Fifteens</b><br><i>How it works:</i> Build up in chunks: 15 x 10 = 150, then count how many more 15s fit in what is left.<br><br><b>Mission:</b> A rope 225 metres long is cut into 15-metre pieces. How many pieces are there?",
+            answer: "15",
+            explanation: "15 x 15 = 225, so there are 15 pieces."
         },
         {
             type: "text",
-            question: "<b>Gauntlet Lock 4: The Missing Score</b><br><i>How it works:</i> Work the mean BACKWARD: the total is mean x count. If you know the total and all but one value, the missing value is what is left.<br><br><b>Mission:</b> Marty's four Archive quiz scores have a mean of 10. Three of the scores are 8, 12 and 9. What is the fourth score?",
-            answer: "11",
-            explanation: "Four scores with mean 10 must total 4 x 10 = 40. The known scores total 8 + 12 + 9 = 29. Missing score: 40 - 29 = 11."
+            question: "<b>Tool: Chunking Thirteens</b><br><i>How it works:</i> For awkward divisors, take a big friendly chunk first (13 x 20 is easy to check), then see what remains.<br><br><b>Mission:</b> What is 260 divided by 13?",
+            answer: "20",
+            explanation: "13 x 20 = 260 exactly, so 260 / 13 = 20."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Remainder Round-Up</b><br><i>How it works:</i> Sometimes a remainder means you need one MORE group: 17 people in boats of 4 leaves 1 person standing on the dock — and they need a boat too.<br><br><b>Mission:</b> Seventeen explorers must cross to the station. Each boat holds 4 explorers. How many boats are needed to carry EVERYONE?",
+            answer: "5",
+            explanation: "17 / 4 = 4 remainder 1. Four full boats plus one more for the last explorer: 5 boats."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Big Division</b><br><i>How it works:</i> Thousands divide the same way: how many 8s in 1000? Halve your way there: 1000 / 2 = 500, / 2 = 250, / 2 = 125 — three halvings make a division by 8.<br><br><b>Mission:</b> What is 1000 divided by 8?",
+            answer: "125",
+            explanation: "Halving three times: 1000, 500, 250, 125. So 1000 / 8 = 125."
+        },
+
+        // --- LAB 7: CHANCE COVE (Questions 31 - 35) ---
+        {
+            type: "mcq",
+            question: "<b>Tool: NEW — Sample Space: Two Coins</b><br><i>How it works:</i> List EVERY equally-likely outcome first — the sample space. Two coins give: HH, HT, TH, TT. Four outcomes, and only one is double heads.<br><br><b>Mission:</b> Marty flips two fair coins. What is the probability that BOTH land on heads?",
+            options: ["1/4", "1/2", "3/4", "1/3"],
+            answer: "1/4",
+            explanation: "Four equally-likely outcomes (HH, HT, TH, TT) and only HH is double heads: 1/4."
         },
         {
             type: "mcq",
-            question: "<b>Gauntlet Lock 5: The Master Code</b><br><i>How it works:</i> The Archive's last lock is a Mastermind code. The code uses only the digits 1, 4 and 5, with no repeats.<br><br><b>Mission:</b> Guess 4-1: exactly one digit is correct AND in the right place. Guess 1-4: exactly one digit is correct but in the WRONG place. What is the master code?",
-            options: ["51", "15", "41", "54"],
-            answer: "51",
-            explanation: "From guess 2, one of these holds: 1 is in the code but not in position 1 (so it sits in position 2), or 4 is in the code but not in position 2 (so it sits in position 1). Try 1 in position 2: then guess 1's one correct digit is that same 1, in the right place — consistent — and position 1 is not 4 (otherwise guess 1 would show two correct), so from the allowed digits it must be 5. The code is 51, and every clue checks out."
+            question: "<b>Tool: Dice Probability</b><br><i>How it works:</i> A fair die has 6 equally-likely faces, so any single face is 1 out of 6.<br><br><b>Mission:</b> Bolt rolls one fair six-sided die. What is the probability he rolls a 6?",
+            options: ["1/6", "1/2", "6/6", "1/3"],
+            answer: "1/6",
+            explanation: "One winning face out of six equally-likely faces: 1/6."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Spinner Sample Space</b><br><i>How it works:</i> Count the winning sections, count ALL the sections, then simplify — the Archive's probability rule on a bigger spinner.<br><br><b>Mission:</b> A spinner has 8 equal sections numbered 1 to 8. What is the probability of landing on an EVEN number, simplified?",
+            options: ["1/2", "3/8", "1/4", "5/8"],
+            answer: "1/2",
+            explanation: "Evens are 2, 4, 6, 8: four of eight sections, 4/8, which simplifies to 1/2."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Simplify the Chance</b><br><i>How it works:</i> Probability answers should be simplified like any fraction: 6 out of 8 is the same chance as 3 out of 4.<br><br><b>Mission:</b> A treasure pouch holds 6 gold shells and 2 plain shells. Marty grabs one without looking. What is the probability it is gold, simplified?",
+            options: ["3/4", "6/2", "1/4", "2/8"],
+            answer: "3/4",
+            explanation: "6 gold out of 8 total is 6/8, which simplifies to 3/4."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Win Rate as a Percent</b><br><i>How it works:</i> Experimental probability can be written as a percent: wins divided by tries, out of 100. 12 out of 20 scales to 60 out of 100.<br><br><b>Mission:</b> In training races, Bolt won 12 out of 20. What is his win rate as a percent?",
+            answer: "60",
+            explanation: "12/20 = 60/100, so Bolt's win rate is 60%."
+        },
+
+        // --- LAB 8: THE STATION CORE GAUNTLET (Questions 36 - 40) ---
+        {
+            type: "text",
+            question: "<b>Gauntlet Lock 1: The Deep Descent</b><br><i>How it works:</i> Chain the depth moves in order, just like the probe tracker — sink subtracts, rise adds, and the number stays negative until it crosses zero.<br><br><b>Mission:</b> The station elevator starts at -45 metres. It sinks another 15 metres, then rises 25 metres. Where does it stop?",
+            answer: "-35",
+            explanation: "-45 - 15 = -60, then -60 + 25 = -35 metres."
+        },
+        {
+            type: "text",
+            question: "<b>Gauntlet Lock 2: Fraction Then Subtract</b><br><i>How it works:</i> Two tools in sequence: first the fraction of the set, then the plain subtraction.<br><br><b>Mission:</b> The crew stores 80 oxygen bottles. Marty loads 3/4 of them onto the sub, then the crew uses 10 of the loaded bottles. How many loaded bottles are left?",
+            answer: "50",
+            explanation: "3/4 of 80 is 60 loaded. Then 60 - 10 = 50 bottles left."
+        },
+        {
+            type: "text",
+            question: "<b>Gauntlet Lock 3: The Great Fin</b><br><i>How it works:</i> Triangle area with bigger numbers — rectangle first, then halve.<br><br><b>Mission:</b> The station's great fin is a triangle with base 14 m and height 6 m. What is its area in square metres?",
+            answer: "42",
+            explanation: "14 x 6 = 84, and half of that is 42 square metres."
+        },
+        {
+            type: "mcq",
+            question: "<b>Gauntlet Lock 4: Mastermind Returns</b><br><i>How it works:</i> Combine ALL the feedback before deciding — the third guess, where both digits are right but swapped, is the one that locks the order. The secret is a 2-digit code with different digits.<br><br><b>Mission:</b> Guess 6-9: one digit correct, right place. Guess 9-3: one digit correct, right place. Guess 3-6: BOTH digits correct, both in the wrong place. What is the code?",
+            options: ["63", "36", "69", "93"],
+            answer: "63",
+            explanation: "The third guess proves 3 and 6 are both in the code, swapped — so the code is 63. The other feedback agrees: 6 is in its right place in guess 1, and 3 is in its right place in guess 2."
+        },
+        {
+            type: "text",
+            question: "<b>Gauntlet Lock 5: Station Power Finale</b><br><i>How it works:</i> A full accumulation run: start with the total, apply each change in order — percent first (10% twice), then the plain amounts.<br><br><b>Mission:</b> The station starts the day with 500 power units. It spends 20% on lights, spends 75 units on motors, then gains 50 units from the solar kelp farm. How many units remain?",
+            answer: "375",
+            explanation: "20% of 500 is 100, so 500 - 100 = 400. Then 400 - 75 = 325, and 325 + 50 = 375 units."
         }
     ]
 };
