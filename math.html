@@ -330,6 +330,7 @@
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
                 <a href="index.html" style="color:#fff; background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:999px; text-decoration:none; font-size:0.85rem; border:1px solid rgba(255,255,255,0.35);">🏠 Home</a>
                 <a href="reading.html" style="color:#fff; background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:999px; text-decoration:none; font-size:0.85rem; border:1px solid rgba(255,255,255,0.35);">📚 Reading Test</a>
+                <a href="coding.html" style="color:#fff; background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:999px; text-decoration:none; font-size:0.85rem; border:1px solid rgba(255,255,255,0.35);">🤖 Coding</a>
                 <div class="streak-badge" id="streak-badge">🔥 <span id="streak-count">0</span> Streak</div>
                 <div class="timer-container">⏱️ Q: <span id="question-timer">00:00</span></div>
                 <div class="timer-container">⏳ Total: <span id="global-timer">00:00</span></div>
@@ -496,7 +497,7 @@
         // Domains rotate Literature -> Informational -> Vocabulary.
         let adaptiveState = null;
         const ADAPTIVE_RIT_BANDS = { 1: "150-170", 2: "171-185", 3: "186-200", 4: "201-215", 5: "216-230" };
-        const ADAPTIVE_DOMAIN_ROTATION = ["Literature", "Informational", "Vocabulary"];
+        const ADAPTIVE_DOMAIN_ROTATION = (typeof missionConfig !== 'undefined' && Array.isArray(missionConfig.domainRotation) && missionConfig.domainRotation.length) ? missionConfig.domainRotation : ["Literature", "Informational", "Vocabulary"];
         function adaptiveInit() {
             adaptiveState = {
                 level: missionConfig.startLevel || 3,
