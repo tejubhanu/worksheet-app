@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battleship — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; color: #fff;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .topbar { width: 100%; max-width: 860px; display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.6rem; }
+    .pill { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    .panel { background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 22px; max-width: 860px; width: 100%; text-align: center; }
+    .status { font-size: 1.15rem; min-height: 1.6em; margin: 10px 0 16px; }
+    button.act { background: #fff; color: #0c4a6e; border: none; font-weight: 700; font-size: 1rem; padding: 10px 24px; border-radius: 999px; cursor: pointer; margin-top: 14px; }
+    button.act:hover { transform: scale(1.04); }
+    
+    .boards { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+    .board h3 { margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(7, 40px); gap: 4px; justify-content: center; }
+    .cell { width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.4);
+        background: rgba(14,116,144,0.55); font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+    button.cell { cursor: pointer; color: #fff; }
+    button.cell:hover { background: rgba(56,189,248,0.7); }
+    .cell.ship { background: rgba(100,116,139,0.9); }
+    .cell.hit { background: rgba(220,38,38,0.85) !important; }
+    .cell.miss { background: rgba(255,255,255,0.35) !important; }
+
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>🚢 Battleship</h1>
+        <div>
+            <a class="pill" href="index.html">🏠 Home</a>
+            <a class="pill" href="fun.html">🎮 Fun Block</a>
+        </div>
+    </div>
+    <div class="panel">
+
+        <p>Tap the <b>Enemy Waters</b> grid to fire. Sink all 3 enemy ships (7 squares) before the computer sinks yours!</p>
+        <div class="status" id="status">Your move, Captain! 🎯</div>
+        <div class="boards">
+            <div class="board"><h3>🌊 Enemy Waters</h3><div class="grid" id="enemy"></div></div>
+            <div class="board"><h3>🛡️ Your Fleet</h3><div class="grid" id="mine"></div></div>
+        </div>
+        <button class="act" onclick="startGame()">🔄 New Game</button>
+
+    </div>
+<script>
+
+    const SIZE = 7, SHIPS = [3, 2, 2];
+    let enemy, mine, enemyHits, myHits, over;
+    function placeShips() {
+        const board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
+        for (const len of SHIPS) {
+            let placed = false;
+            while (!placed) {
+                const horiz = Math.random() < 0.5;
+                const r = Math.floor(Math.random() * SIZE), c = Math.floor(Math.random() * SIZE);
+                let ok = true;
+                for (let i = 0; i < len; i++) {
+                    const rr = horiz ? r : r + i, cc = horiz ? c + i : c;
+                    if (rr >= SIZE || cc >= SIZE || board[rr][cc]) { ok = false; break; }
+                }
+                if (!ok) continue;
+                for (let i = 0; i < len; i++) { const rr = horiz ? r : r + i, cc = horiz ? c + i : c; board[rr][cc] = 1; }
+                placed = true;
+            }
+        }
+        return board;
+    }
+    function startGame() {
+        enemy = placeShips(); mine = placeShips();
+        enemyHits = 0; myHits = 0; over = false;
+        document.getElementById('status').innerText = 'Your move, Captain! 🎯';
+        draw();
+    }
+    function draw() {
+        const e = document.getElementById('enemy'), m = document.getElementById('mine');
+        e.innerHTML = ''; m.innerHTML = '';
+        for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+            const b = document.createElement('button');
+            b.className = 'cell'; b.dataset.r = r; b.dataset.c = c;
+            b.onclick = () => fire(r, c, b);
+            e.appendChild(b);
+            const d = document.createElement('div');
+            d.className = 'cell' + (mine[r][c] ? ' ship' : '');
+            d.id = 'my-' + r + '-' + c;
+            d.innerText = mine[r][c] ? '🚢' : '';
+            m.appendChild(d);
+        }
+    }
+    function fire(r, c, btn) {
+        if (over || btn.disabled) return;
+        btn.disabled = true;
+        if (enemy[r][c]) { btn.classList.add('hit'); btn.innerText = '💥'; enemyHits++; }
+        else { btn.classList.add('miss'); btn.innerText = '💦'; }
+        if (enemyHits === 7) { over = true; document.getElementById('status').innerText = '🏆 You sank the whole enemy fleet — YOU WIN!'; return; }
+        computerTurn();
+    }
+    function computerTurn() {
+        let r, c, cell;
+        do { r = Math.floor(Math.random() * SIZE); c = Math.floor(Math.random() * SIZE); cell = document.getElementById('my-' + r + '-' + c); }
+        while (cell.classList.contains('hit') || cell.classList.contains('miss'));
+        if (mine[r][c]) { cell.classList.add('hit'); cell.innerText = '💥'; myHits++; }
+        else { cell.classList.add('miss'); cell.innerText = '💦'; }
+        if (myHits === 7) { over = true; document.getElementById('status').innerText = '🤖 The computer sank your fleet this time. New Game for a rematch!'; }
+    }
+    startGame();
+
+</script>
+</body>
+</html>

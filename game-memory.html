@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; color: #fff;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .topbar { width: 100%; max-width: 860px; display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.6rem; }
+    .pill { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    .panel { background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 22px; max-width: 860px; width: 100%; text-align: center; }
+    .status { font-size: 1.15rem; min-height: 1.6em; margin: 10px 0 16px; }
+    button.act { background: #fff; color: #0c4a6e; border: none; font-weight: 700; font-size: 1rem; padding: 10px 24px; border-radius: 999px; cursor: pointer; margin-top: 14px; }
+    button.act:hover { transform: scale(1.04); }
+    
+    .grid { display: grid; grid-template-columns: repeat(4, 78px); gap: 10px; justify-content: center; }
+    .card { width: 78px; height: 78px; font-size: 2.2rem; border-radius: 14px; border: 2px solid rgba(255,255,255,0.4);
+        background: rgba(255,255,255,0.18); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .card.open { background: rgba(255,255,255,0.85); }
+    .card.done { background: rgba(74,222,128,0.55); cursor: default; }
+
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>🃏 Memory Match</h1>
+        <div>
+            <a class="pill" href="index.html">🏠 Home</a>
+            <a class="pill" href="fun.html">🎮 Fun Block</a>
+        </div>
+    </div>
+    <div class="panel">
+
+        <p>Flip two cards at a time and find all 6 matching pairs. How few flips can you do it in?</p>
+        <div class="status" id="status">Flips: 0</div>
+        <div class="grid" id="grid"></div>
+        <button class="act" onclick="startGame()">🔄 Shuffle &amp; Restart</button>
+
+    </div>
+<script>
+
+    const EMOJI = ['🚀', '🤖', '🦁', '🍕', '⚽', '🎸'];
+    let open = [], matched, flips, lock;
+    function startGame() {
+        open = []; matched = 0; flips = 0; lock = false;
+        document.getElementById('status').innerText = 'Flips: 0';
+        const deck = [...EMOJI, ...EMOJI].sort(() => Math.random() - 0.5);
+        const g = document.getElementById('grid'); g.innerHTML = '';
+        deck.forEach(e => {
+            const d = document.createElement('div');
+            d.className = 'card'; d.dataset.emoji = e; d.innerText = '⭐';
+            d.onclick = () => flip(d);
+            g.appendChild(d);
+        });
+    }
+    function flip(card) {
+        if (lock || card.classList.contains('open') || card.classList.contains('done')) return;
+        card.classList.add('open'); card.innerText = card.dataset.emoji;
+        open.push(card);
+        if (open.length === 2) {
+            flips++; lock = true;
+            const [a, b] = open;
+            setTimeout(() => {
+                if (a.dataset.emoji === b.dataset.emoji) {
+                    a.classList.add('done'); b.classList.add('done'); matched++;
+                    document.getElementById('status').innerText = matched === 6 ? '🏆 ALL PAIRS FOUND in ' + flips + ' flips! Amazing memory!' : 'Flips: ' + flips + ' — pair found! 🎉';
+                } else {
+                    a.classList.remove('open'); b.classList.remove('open'); a.innerText = '⭐'; b.innerText = '⭐';
+                    document.getElementById('status').innerText = 'Flips: ' + flips;
+                }
+                open = []; lock = false;
+            }, 650);
+        }
+    }
+    startGame();
+
+</script>
+</body>
+</html>

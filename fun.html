@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Block — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px;
+    }
+    .wrap { max-width: 980px; width: 100%; text-align: center; }
+    h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .sub { font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; }
+    .grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    a.game {
+        display: block; width: 280px; max-width: 90vw;
+        padding: 28px 22px 24px; border-radius: 22px;
+        background: rgba(255,255,255,0.12);
+        border: 2px solid rgba(255,255,255,0.35);
+        color: #fff; text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease;
+    }
+    a.game:hover, a.game:focus { transform: translateY(-4px) scale(1.02); background: rgba(255,255,255,0.22); }
+    .icon { font-size: 3.4rem; display: block; margin-bottom: 10px; }
+    .name { font-size: 1.4rem; font-weight: 700; display: block; margin-bottom: 6px; }
+    .desc { font-size: 0.95rem; opacity: 0.9; display: block; line-height: 1.45; }
+    .pill { display: inline-block; margin-bottom: 22px; color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    footer { margin-top: 30px; font-size: 0.9rem; opacity: 0.75; }
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <a class="pill" href="index.html">🏠 Home</a>
+        <h1>🎮 Fun Block</h1>
+        <p class="sub">No scores. No levels. Just play!</p>
+        <div class="grid">
+            <a class="game" href="game-battleship.html">
+                <span class="icon">🚢</span>
+                <span class="name">Battleship</span>
+                <span class="desc">Sink the computer's fleet before it sinks yours. 7×7 waters, 3 hidden ships.</span>
+            </a>
+            <a class="game" href="game-sudoku.html">
+                <span class="icon">🧩</span>
+                <span class="name">Sudoku for Kids</span>
+                <span class="desc">A friendly 4×4 Sudoku. Every row, column and box gets 1, 2, 3, 4.</span>
+            </a>
+            <a class="game" href="game-word-guess.html">
+                <span class="icon">🔤</span>
+                <span class="name">Word Guess</span>
+                <span class="desc">Guess the secret word letter by letter — with a hint, and 6 hearts to spare.</span>
+            </a>
+            <a class="game" href="game-memory.html">
+                <span class="icon">🃏</span>
+                <span class="name">Memory Match</span>
+                <span class="desc">Flip the cards and find all 6 pairs in as few flips as you can.</span>
+            </a>
+            <a class="game" href="game-simon.html">
+                <span class="icon">🎵</span>
+                <span class="name">Simon Pattern</span>
+                <span class="desc">Watch the colors, repeat the pattern, and see how many rounds you can survive.</span>
+            </a>
+        </div>
+        <footer>More games coming — chess puzzles, word search and a map hunt are on the list.</footer>
+    </div>
+</body>
+</html>

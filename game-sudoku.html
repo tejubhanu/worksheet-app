@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Sudoku — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; color: #fff;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .topbar { width: 100%; max-width: 860px; display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.6rem; }
+    .pill { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    .panel { background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 22px; max-width: 860px; width: 100%; text-align: center; }
+    .status { font-size: 1.15rem; min-height: 1.6em; margin: 10px 0 16px; }
+    button.act { background: #fff; color: #0c4a6e; border: none; font-weight: 700; font-size: 1rem; padding: 10px 24px; border-radius: 999px; cursor: pointer; margin-top: 14px; }
+    button.act:hover { transform: scale(1.04); }
+    
+    .grid { display: grid; grid-template-columns: repeat(4, 62px); gap: 5px; justify-content: center; margin: 8px auto 14px; }
+    .cell { width: 62px; height: 62px; font-size: 1.7rem; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+        background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.3); cursor: pointer; }
+    .cell.given { background: rgba(255,255,255,0.38); font-weight: 800; cursor: default; }
+    .cell.sel { border-color: #fbbf24; background: rgba(251,191,36,0.35); }
+    .pad { display: flex; gap: 10px; justify-content: center; }
+    .pad button { width: 54px; height: 54px; font-size: 1.4rem; border-radius: 12px; border: none; cursor: pointer; font-weight: 700; color: #0c4a6e; }
+
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>🧩 Sudoku for Kids</h1>
+        <div>
+            <a class="pill" href="index.html">🏠 Home</a>
+            <a class="pill" href="fun.html">🎮 Fun Block</a>
+        </div>
+    </div>
+    <div class="panel">
+
+        <p>Fill every row, column and 2×2 box with <b>1, 2, 3, 4</b> — each exactly once. Tap a square, then tap a number.</p>
+        <div class="status" id="status">Good luck, puzzle master! 🧠</div>
+        <div class="grid" id="grid"></div>
+        <div class="pad">
+            <button onclick="setNum(1)">1</button><button onclick="setNum(2)">2</button>
+            <button onclick="setNum(3)">3</button><button onclick="setNum(4)">4</button>
+            <button onclick="setNum(0)">⌫</button>
+        </div>
+        <button class="act" onclick="check()">✅ Check My Puzzle</button>
+        <button class="act" onclick="startGame()">🔄 New Puzzle</button>
+
+    </div>
+<script>
+
+    let solution, puzzle, sel = null;
+    function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function makeSolution() {
+        const base = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
+        const nums = shuffle([1,2,3,4]);
+        let g = base.map(row => row.map(v => nums[v - 1]));
+        const swapRows = (a, b) => { [g[a], g[b]] = [g[b], g[a]]; };
+        if (Math.random() < 0.5) swapRows(0, 1); if (Math.random() < 0.5) swapRows(2, 3);
+        if (Math.random() < 0.5) { const t = [g[0], g[1]]; g[0] = g[2]; g[1] = g[3]; g[2] = t[0]; g[3] = t[1]; }
+        const swapCols = (a, b) => g.forEach(row => { [row[a], row[b]] = [row[b], row[a]]; });
+        if (Math.random() < 0.5) swapCols(0, 1); if (Math.random() < 0.5) swapCols(2, 3);
+        return g;
+    }
+    function startGame() {
+        solution = makeSolution();
+        puzzle = solution.map(row => row.slice());
+        const cells = shuffle([...Array(16).keys()]).slice(0, 8);
+        cells.forEach(i => { puzzle[Math.floor(i / 4)][i % 4] = 0; });
+        sel = null;
+        document.getElementById('status').innerText = 'Good luck, puzzle master! 🧠';
+        draw();
+    }
+    function draw() {
+        const g = document.getElementById('grid'); g.innerHTML = '';
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+            const d = document.createElement('div');
+            const given = puzzle[r][c] !== 0 && solution[r][c] === puzzle[r][c] && d.dataset.lock !== '1';
+            d.className = 'cell';
+            d.innerText = puzzle[r][c] || '';
+            d.onclick = () => { sel = [r, c]; draw(); };
+            if (sel && sel[0] === r && sel[1] === c) d.classList.add('sel');
+            g.appendChild(d);
+        }
+        // mark givens (cells that were pre-filled at start are stored in dataset via title)
+        [...g.children].forEach((el, i) => {
+            const r = Math.floor(i / 4), c = i % 4;
+            if (window._givens && window._givens.has(i)) { el.classList.add('given'); el.onclick = null; }
+        });
+    }
+    function setNum(n) {
+        if (!sel) { document.getElementById('status').innerText = 'Tap a square first! 👆'; return; }
+        const [r, c] = sel;
+        if (window._givens && window._givens.has(r * 4 + c)) return;
+        puzzle[r][c] = n; draw();
+    }
+    function check() {
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+            if (puzzle[r][c] === 0) { document.getElementById('status').innerText = 'Some squares are still empty — keep going! ✏️'; return; }
+            if (puzzle[r][c] !== solution[r][c]) { document.getElementById('status').innerText = 'Not quite yet — a number is in the wrong place. Look again! 🔍'; return; }
+        }
+        document.getElementById('status').innerText = '🎉 SOLVED! Every row, column and box is perfect!';
+    }
+    const _origStart = startGame;
+    startGame = function() {
+        _origStart();
+        window._givens = new Set();
+        puzzle.forEach((row, r) => row.forEach((v, c) => { if (v !== 0) window._givens.add(r * 4 + c); }));
+        draw();
+    };
+    startGame();
+
+</script>
+</body>
+</html>

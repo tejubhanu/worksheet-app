@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Guess — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; color: #fff;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .topbar { width: 100%; max-width: 860px; display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.6rem; }
+    .pill { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    .panel { background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 22px; max-width: 860px; width: 100%; text-align: center; }
+    .status { font-size: 1.15rem; min-height: 1.6em; margin: 10px 0 16px; }
+    button.act { background: #fff; color: #0c4a6e; border: none; font-weight: 700; font-size: 1rem; padding: 10px 24px; border-radius: 999px; cursor: pointer; margin-top: 14px; }
+    button.act:hover { transform: scale(1.04); }
+    
+    .word { font-size: 2.4rem; letter-spacing: 0.35em; margin: 16px 0 6px; font-weight: 800; }
+    .hint { opacity: 0.9; margin-bottom: 6px; }
+    .keys { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; max-width: 560px; margin: 14px auto 0; }
+    .keys button { width: 44px; height: 44px; font-size: 1.15rem; font-weight: 700; border-radius: 10px; border: none; cursor: pointer; color: #0c4a6e; }
+    .keys button:disabled { opacity: 0.3; cursor: default; }
+    .lives { font-size: 1.5rem; letter-spacing: 0.2em; }
+
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>🔤 Word Guess</h1>
+        <div>
+            <a class="pill" href="index.html">🏠 Home</a>
+            <a class="pill" href="fun.html">🎮 Fun Block</a>
+        </div>
+    </div>
+    <div class="panel">
+
+        <p>Guess the secret word, one letter at a time. You have 6 hearts — don't lose them all!</p>
+        <div class="status lives" id="lives"></div>
+        <div class="word" id="word"></div>
+        <div class="hint" id="hint"></div>
+        <div class="status" id="status"></div>
+        <div class="keys" id="keys"></div>
+        <button class="act" onclick="startGame()">🔄 New Word</button>
+
+    </div>
+<script>
+
+    const WORDS = [
+        ['ROBOT', 'A machine that can move and work'], ['ROCKET', 'It blasts off into space'],
+        ['PLANET', 'Earth is one of these'], ['TIGER', 'A big striped cat'],
+        ['OCEAN', 'The biggest water of all'], ['CASTLE', 'Kings and queens live here'],
+        ['DRAGON', 'A fire-breathing creature from stories'], ['PUZZLE', 'You are solving one right now!'],
+        ['GUITAR', 'A musical instrument with strings'], ['TURTLE', 'A slow animal with a shell'],
+        ['RAINBOW', 'Colors in the sky after rain'], ['PYRAMID', 'A giant triangle building in Egypt'],
+        ['VOLCANO', 'A mountain that can erupt'], ['BICYCLE', 'Two wheels and pedals'],
+        ['LIBRARY', 'A place full of books'], ['COMPASS', 'It always points north']
+    ];
+    let secret, hint, guessed, lives;
+    function startGame() {
+        [secret, hint] = WORDS[Math.floor(Math.random() * WORDS.length)];
+        guessed = new Set(); lives = 6;
+        document.getElementById('hint').innerText = '💡 Hint: ' + hint;
+        const k = document.getElementById('keys'); k.innerHTML = '';
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(ch => {
+            const b = document.createElement('button');
+            b.innerText = ch; b.onclick = () => guess(ch, b);
+            k.appendChild(b);
+        });
+        draw();
+    }
+    function draw(msg) {
+        document.getElementById('word').innerText = secret.split('').map(ch => guessed.has(ch) ? ch : '_').join('');
+        document.getElementById('lives').innerText = '❤️'.repeat(lives) + '🖤'.repeat(6 - lives);
+        if (msg) document.getElementById('status').innerText = msg;
+    }
+    function guess(ch, btn) {
+        btn.disabled = true;
+        guessed.add(ch);
+        if (secret.includes(ch)) {
+            draw('Yes! ' + ch + ' is in the word! 🎉');
+            if (secret.split('').every(c => guessed.has(c))) draw('🏆 YOU GOT IT! The word was ' + secret + '!');
+        } else {
+            lives--;
+            draw(lives > 0 ? 'Nope, no ' + ch + '. ' + lives + ' hearts left!' : '💔 Out of hearts! The word was ' + secret + '. Try a new word!');
+            if (lives === 0) document.querySelectorAll('.keys button').forEach(b => b.disabled = true);
+        }
+    }
+    startGame();
+
+</script>
+</body>
+</html>

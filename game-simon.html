@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simon Pattern — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; color: #fff;
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #6d28d9 100%);
+        display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .topbar { width: 100%; max-width: 860px; display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.6rem; }
+    .pill { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.35); }
+    .panel { background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 22px; max-width: 860px; width: 100%; text-align: center; }
+    .status { font-size: 1.15rem; min-height: 1.6em; margin: 10px 0 16px; }
+    button.act { background: #fff; color: #0c4a6e; border: none; font-weight: 700; font-size: 1rem; padding: 10px 24px; border-radius: 999px; cursor: pointer; margin-top: 14px; }
+    button.act:hover { transform: scale(1.04); }
+    
+    .pads { display: grid; grid-template-columns: repeat(2, 130px); gap: 14px; justify-content: center; margin-top: 6px; }
+    .pad { width: 130px; height: 130px; border-radius: 22px; border: none; cursor: pointer; opacity: 0.75; font-size: 2rem; }
+    .pad.lit { opacity: 1; transform: scale(1.06); box-shadow: 0 0 34px rgba(255,255,255,0.8); }
+    .p0 { background: #ef4444; } .p1 { background: #22c55e; } .p2 { background: #3b82f6; } .p3 { background: #eab308; }
+
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>🎵 Simon Pattern</h1>
+        <div>
+            <a class="pill" href="index.html">🏠 Home</a>
+            <a class="pill" href="fun.html">🎮 Fun Block</a>
+        </div>
+    </div>
+    <div class="panel">
+
+        <p>Watch the colors light up, listen, then repeat the pattern. Each round adds one more step. How far can you go?</p>
+        <div class="status" id="status">Press Start, then watch carefully! 👀</div>
+        <div class="pads">
+            <button class="pad p0" onclick="tap(0)">🔴</button>
+            <button class="pad p1" onclick="tap(1)">🟢</button>
+            <button class="pad p2" onclick="tap(2)">🔵</button>
+            <button class="pad p3" onclick="tap(3)">🟡</button>
+        </div>
+        <button class="act" onclick="startGame()">▶️ Start</button>
+
+    </div>
+<script>
+
+    let seq = [], mine = [], playing = false, accepting = false;
+    const pads = () => document.querySelectorAll('.pad');
+    function light(i, ms) {
+        pads()[i].classList.add('lit');
+        setTimeout(() => pads()[i].classList.remove('lit'), ms);
+    }
+    function startGame() {
+        seq = [Math.floor(Math.random() * 4)]; mine = [];
+        playSeq();
+    }
+    function playSeq() {
+        accepting = false;
+        document.getElementById('status').innerText = 'Watch... Round ' + seq.length;
+        seq.forEach((v, idx) => setTimeout(() => light(v, 380), 600 * (idx + 1)));
+        setTimeout(() => { accepting = true; mine = []; document.getElementById('status').innerText = 'Your turn! Round ' + seq.length + ' — repeat ' + seq.length + ' steps.'; }, 600 * seq.length + 350);
+    }
+    function tap(i) {
+        if (!accepting) return;
+        light(i, 220);
+        mine.push(i);
+        const step = mine.length - 1;
+        if (mine[step] !== seq[step]) {
+            accepting = false;
+            document.getElementById('status').innerText = '❌ Oops! You reached Round ' + seq.length + '. Press Start to play again!';
+            return;
+        }
+        if (mine.length === seq.length) {
+            accepting = false;
+            document.getElementById('status').innerText = '🎉 Perfect! Here comes Round ' + (seq.length + 1) + '...';
+            seq.push(Math.floor(Math.random() * 4)); mine = [];
+            setTimeout(playSeq, 1100);
+        }
+    }
+
+</script>
+</body>
+</html>
