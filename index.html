@@ -486,6 +486,61 @@
         let reviewQueue = [];
         let reviewQueueIdx = 0;
         
+        // --- Adaptive Engine (NWEA MAP style) ---
+        // Active only when missionConfig.adaptive is true. The bank lives in
+        // missionConfig.questionBank; `questions` becomes the built session.
+        // Correct -> next question one level harder. Wrong -> one level easier.
+        // If a level is exhausted, borrow the nearest level with unused items.
+        // Domains rotate Literature -> Informational -> Vocabulary.
+        let adaptiveState = null;
+        const ADAPTIVE_RIT_BANDS = { 1: "150-170", 2: "171-185", 3: "186-200", 4: "201-215", 5: "216-230" };
+        const ADAPTIVE_DOMAIN_ROTATION = ["Literature", "Informational", "Vocabulary"];
+        function adaptiveInit() {
+            adaptiveState = {
+                level: missionConfig.startLevel || 3,
+                minLevel: missionConfig.minLevel || 1,
+                maxLevel: missionConfig.maxLevel || 5,
+                sessionLength: missionConfig.sessionLength || 43,
+                usedBankIdx: new Set(),
+                domainIdx: 0,
+                session: [],
+                levelHistory: []
+            };
+        }
+        function adaptiveLevelsByDistance() {
+            const cur = adaptiveState.level;
+            const levels = [];
+            for (let d = 0; d <= (adaptiveState.maxLevel - adaptiveState.minLevel); d++) {
+                if (d === 0) { levels.push(cur); }
+                else {
+                    if (cur + d <= adaptiveState.maxLevel) levels.push(cur + d);
+                    if (cur - d >= adaptiveState.minLevel) levels.push(cur - d);
+                }
+            }
+            return levels;
+        }
+        function adaptivePickNext() {
+            const bank = missionConfig.questionBank;
+            const wantDomain = ADAPTIVE_DOMAIN_ROTATION[adaptiveState.domainIdx % ADAPTIVE_DOMAIN_ROTATION.length];
+            let pick = -1;
+            for (const lvl of adaptiveLevelsByDistance()) {
+                pick = bank.findIndex((q, i) => !adaptiveState.usedBankIdx.has(i) && q.level === lvl && q.domain === wantDomain);
+                if (pick === -1) pick = bank.findIndex((q, i) => !adaptiveState.usedBankIdx.has(i) && q.level === lvl);
+                if (pick !== -1) break;
+            }
+            if (pick === -1) return false;
+            adaptiveState.usedBankIdx.add(pick);
+            adaptiveState.session.push(bank[pick]);
+            adaptiveState.levelHistory.push(bank[pick].level);
+            adaptiveState.domainIdx++;
+            return true;
+        }
+        function adaptiveAdjust(isCorrect) {
+            if (!adaptiveState) return;
+            if (isCorrect) adaptiveState.level = Math.min(adaptiveState.maxLevel, adaptiveState.level + 1);
+            else adaptiveState.level = Math.max(adaptiveState.minLevel, adaptiveState.level - 1);
+        }
+
         // --- Timer State ---
         let globalSeconds = 0;
         let globalTimerInterval = null;
@@ -498,7 +553,12 @@
                 if (missionConfig.themeColor) {
                     document.body.style.setProperty('background', missionConfig.themeColor, 'important');
                 }
-                questions = missionConfig.questions || [];
+                if (missionConfig.adaptive && Array.isArray(missionConfig.questionBank)) {
+                    adaptiveInit();
+                    questions = adaptiveState.session;
+                } else {
+                    questions = missionConfig.questions || [];
+                }
             } else {
                 document.getElementById('mission-title-text').innerText = "🚀 Mission Loaded (Default)";
                 questions = [
@@ -545,12 +605,24 @@
                 q = questions[currentIdx];
                 displayNum = `Review (${reviewQueueIdx + 1}/${reviewQueue.length})`;
             } else {
-                if (currentIdx >= questions.length) {
-                    showScorecard();
-                    return;
+                if (adaptiveState) {
+                    if (questions.length >= adaptiveState.sessionLength && currentIdx >= questions.length) {
+                        showScorecard();
+                        return;
+                    }
+                    while (currentIdx >= questions.length) {
+                        if (!adaptivePickNext()) { showScorecard(); return; }
+                    }
+                    q = questions[currentIdx];
+                    displayNum = `Question ${currentIdx + 1} of ${adaptiveState.sessionLength} - Level ${q.level}`;
+                } else {
+                    if (currentIdx >= questions.length) {
+                        showScorecard();
+                        return;
+                    }
+                    q = questions[currentIdx];
+                    displayNum = `Question ${currentIdx + 1} of ${questions.length}`;
                 }
-                q = questions[currentIdx];
-                displayNum = `Question ${currentIdx + 1} of ${questions.length}`;
             }
 
             document.getElementById('progress-indicator').innerText = displayNum;
@@ -615,6 +687,7 @@
             }
 
             let isCorrect = (userAns.toLowerCase() === q.answer.toLowerCase());
+            if (!isReviewMode && adaptiveState) adaptiveAdjust(isCorrect);
 
             if (isCorrect) {
                 streak++;
@@ -692,6 +765,18 @@
 
             let percentage = Math.round((correctCount / total) * 100);
             document.getElementById('score-summary').innerText = `You got ${correctCount} out of ${total} correct (${percentage}%)!`;
+            if (adaptiveState) {
+                const finalLevel = adaptiveState.levelHistory.length ? adaptiveState.levelHistory[adaptiveState.levelHistory.length - 1] : adaptiveState.level;
+                const byDomain = {};
+                for (let i = 0; i < total; i++) {
+                    const d = questions[i].domain || "Other";
+                    if (!byDomain[d]) byDomain[d] = { c: 0, t: 0 };
+                    byDomain[d].t++;
+                    if (userResponses[i] && userResponses[i].correct) byDomain[d].c++;
+                }
+                const parts = Object.keys(byDomain).map(d => `${d}: ${byDomain[d].c}/${byDomain[d].t}`);
+                document.getElementById('score-summary').innerText += `\nAdaptive result: finished at Level ${finalLevel} (approx RIT ${ADAPTIVE_RIT_BANDS[finalLevel]}). By area - ${parts.join(" | ")}`;
+            }
 
             // Badge & Rank determination
             let badgeEmoji = "🏅";
@@ -792,7 +877,7 @@
             const fileName = `MartyAnswers_${estTimeString}_EST.csv`;
 
             // Build CSV Content
-            let csvContent = "Question Number,Question Text,Marty's Answer,Correct Answer,Status\n";
+            let csvContent = "Question Number,Level,Domain,Skill,Question Text,Marty's Answer,Correct Answer,Status\n";
 
             for (let i = 0; i < questions.length; i++) {
                 let q = questions[i];
@@ -804,7 +889,7 @@
                 let correctAns = q.answer.replace(/"/g, '""');
                 let status = (resp && resp.correct) ? "Correct" : "Wrong";
 
-                csvContent += `"${i + 1}","${rawQuestion}","${userAns}","${correctAns}","${status}"\n`;
+                csvContent += `"${i + 1}","${q.level || ""}","${q.domain || ""}","${q.skill || ""}","${rawQuestion}","${userAns}","${correctAns}","${status}"\n`;
             }
 
             // Create a Blob and trigger the download
