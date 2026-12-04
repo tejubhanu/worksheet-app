@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♟️ Chess Academy — Marty's Worksheet</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e3a8a 0%, #6d28d9 55%, #0284c7 100%);
+        color: #fff;
+        padding: 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; text-align: center; }
+    .back-link { display: inline-block; color: #fff; opacity: 0.85; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px; }
+    .back-link:hover { opacity: 1; text-decoration: underline; }
+    h1 { font-size: 2.2rem; margin-bottom: 4px; }
+    .sub { font-size: 1.05rem; opacity: 0.9; margin-bottom: 22px; }
+
+    /* ---------- Roadmap ---------- */
+    .level-card {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.35);
+        border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; color: #fff;
+        font-family: inherit; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    button.level-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.22); }
+    .level-card.locked { opacity: 0.55; cursor: default; }
+    .level-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .level-icon { font-size: 1.8rem; }
+    .level-name { font-size: 1.3rem; font-weight: 700; }
+    .level-num { font-size: 0.85rem; letter-spacing: 0.08em; opacity: 0.85; text-transform: uppercase; }
+    .level-tag { display: block; margin-top: 6px; font-size: 0.98rem; opacity: 0.92; line-height: 1.45; }
+    .level-state { margin-left: auto; font-weight: 700; font-size: 0.95rem; }
+
+    /* ---------- Panels ---------- */
+    .panel {
+        background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.35);
+        border-radius: 20px; padding: 22px; margin-bottom: 16px; text-align: left;
+    }
+    .panel h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .panel p { line-height: 1.55; margin-bottom: 10px; font-size: 1.02rem; }
+    .btn {
+        display: inline-block; margin-top: 8px; padding: 11px 26px; border: none; border-radius: 999px;
+        background: #fff; color: #312e81; font-weight: 700; font-size: 1.05rem; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { background: #e0e7ff; }
+    .btn.secondary { background: rgba(255,255,255,0.2); color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+    .btn.secondary:hover { background: rgba(255,255,255,0.32); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+
+    /* ---------- Board ---------- */
+    .board-frame { display: flex; justify-content: center; margin: 10px 0 4px; }
+    .board {
+        display: grid; grid-template-columns: repeat(8, 1fr);
+        width: min(92vw, 480px); aspect-ratio: 1 / 1;
+        border: 4px solid rgba(0,0,0,0.45); border-radius: 10px; overflow: hidden;
+        touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sq.light { background: #f0d9b5; }
+    .sq.dark { background: #b58863; }
+    .sq.selected { box-shadow: inset 0 0 0 4px #f6c945; }
+    .sq.lastmove { box-shadow: inset 0 0 0 4px rgba(246,201,69,0.65); }
+    .sq.wrong { box-shadow: inset 0 0 0 5px #e5484d; }
+    .sq.good { box-shadow: inset 0 0 0 5px #46a758; }
+    .sq .piece { font-size: clamp(26px, 8.5vw, 52px); line-height: 1; pointer-events: none; }
+    .sq .piece.w { color: #ffffff; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 2px #000; }
+    .sq .piece.b { color: #191924; text-shadow: 0 0 2px rgba(255,255,255,0.35); }
+    .sq .dot { position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(20, 80, 20, 0.45); pointer-events: none; }
+    .sq .ring { position: absolute; inset: 4%; border: 4px solid rgba(20, 80, 20, 0.45); border-radius: 50%; pointer-events: none; }
+    .sq .coord { position: absolute; font-size: 0.62rem; font-weight: 700; pointer-events: none; opacity: 0.85; }
+    .sq .coord.rank { top: 2px; left: 3px; }
+    .sq .coord.file { bottom: 1px; right: 3px; }
+    .sq.light .coord { color: #b58863; }
+    .sq.dark .coord { color: #f0d9b5; }
+    .board.small { width: min(80vw, 340px); }
+
+    /* ---------- Trainer ---------- */
+    .goal-banner {
+        font-size: 1.25rem; font-weight: 700; background: rgba(0,0,0,0.28);
+        border-radius: 14px; padding: 12px 16px; margin-bottom: 8px;
+    }
+    .status-line { min-height: 1.6em; font-size: 1.05rem; margin: 8px 0; }
+    .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+    .chip { background: rgba(0,0,0,0.28); border-radius: 999px; padding: 6px 14px; font-size: 0.95rem; font-weight: 600; }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+
+    /* ---------- Scorecard ---------- */
+    .score-grid { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+    .score-cell { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); }
+    .big-score { font-size: 1.5rem; font-weight: 700; margin: 8px 0; }
+
+    /* ---------- Ask Dad ---------- */
+    #ask-dad-btn { margin-top: 14px; background: #f6c945; color: #3a2c00; }
+    #help-overlay {
+        position: fixed; inset: 0; background: rgba(10, 10, 30, 0.72);
+        display: none; align-items: center; justify-content: center; z-index: 50; padding: 18px;
+    }
+    #help-panel {
+        background: #fff; color: #1c1c28; border-radius: 20px; max-width: 520px; width: 100%;
+        padding: 24px; text-align: left; max-height: 88vh; overflow-y: auto;
+    }
+    #help-panel h2 { font-size: 1.35rem; margin-bottom: 10px; }
+    #help-panel p { line-height: 1.5; margin-bottom: 10px; }
+    #help-question { background: #eef2ff; border-radius: 12px; padding: 12px 14px; font-size: 1.02rem; line-height: 1.5; }
+    .share-steps { background: #dbeafe; border: 2px solid #3b82f6; border-radius: 12px; padding: 12px 14px; margin: 12px 0; line-height: 1.55; }
+    #help-panel .btn { background: #312e81; color: #fff; }
+    #help-panel .btn.secondary { background: #e5e7eb; color: #1c1c28; border: none; }
+    #help-panel input[type="text"] {
+        width: 100%; padding: 10px 12px; font-size: 1rem; border: 2px solid #c7cbd9; border-radius: 10px; margin: 6px 0 10px;
+    }
+    #help-resume-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none;
+        background: #15803d; color: #fff; text-align: center; padding: 14px 16px;
+        font-size: 1.05rem; font-weight: 600; cursor: pointer;
+    }
+    footer { margin-top: 26px; font-size: 0.88rem; opacity: 0.75; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div style="text-align:left;"><a class="back-link" href="index.html">← All sections</a></div>
+    <h1>♟️ Chess Academy</h1>
+    <p class="sub">Knight School for Marty — learn the secret strategies, one quest at a time.</p>
+
+    <!-- ============ ROADMAP VIEW ============ -->
+    <div id="roadmap-view">
+        <div id="level-list"></div>
+        <footer>Puzzles from the Lichess open database (CC0) — real positions from real games.</footer>
+    </div>
+
+    <!-- ============ INTRO VIEW ============ -->
+    <div id="intro-view" style="display:none;">
+        <div class="panel">
+            <h2 id="intro-title"></h2>
+            <p id="intro-story"></p>
+            <p id="intro-concept"></p>
+            <div class="board-frame"><div class="board small" id="example-board"></div></div>
+            <p id="example-note" style="text-align:center; min-height:1.5em;"></p>
+            <div style="text-align:center;">
+                <button class="btn secondary" id="example-btn">▶ Show the move</button>
+                <button class="btn" id="start-puzzles-btn">Start puzzles →</button>
+            </div>
+        </div>
+        <button class="btn secondary" id="intro-back-btn">← Back to the roadmap</button>
+    </div>
+
+    <!-- ============ TRAINER VIEW ============ -->
+    <div id="trainer-view" style="display:none;">
+        <div class="chips">
+            <span class="chip" id="chip-level"></span>
+            <span class="chip" id="chip-progress"></span>
+            <span class="chip" id="chip-solved"></span>
+        </div>
+        <div class="goal-banner" id="goal-banner"></div>
+        <div class="board-frame"><div class="board" id="board"></div></div>
+        <p class="status-line" id="status-line"></p>
+        <div class="btn-row">
+            <button class="btn secondary" id="hint-btn">💡 Hint</button>
+            <button class="btn secondary" id="show-btn">👀 Show me the move</button>
+            <button class="btn" id="next-btn" style="display:none;">Next puzzle →</button>
+        </div>
+        <div class="btn-row">
+            <button class="btn secondary" id="quit-btn">🗺️ Roadmap</button>
+        </div>
+        <button class="btn" id="ask-dad-btn">🆘 Ask Dad for Help</button>
+    </div>
+
+    <!-- ============ SCORECARD VIEW ============ -->
+    <div id="scorecard-view" style="display:none;">
+        <div class="panel" style="text-align:center;">
+            <h2 id="score-title">Quest complete!</h2>
+            <p class="big-score" id="score-summary"></p>
+            <p id="score-message"></p>
+            <div class="score-grid" id="score-grid"></div>
+            <div class="btn-row">
+                <button class="btn" id="again-btn">↻ Play this level again</button>
+                <button class="btn secondary" id="score-roadmap-btn">🗺️ Roadmap</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ ASK DAD ============ -->
+<div id="help-overlay">
+    <div id="help-panel">
+        <h2>🆘 Ask Dad for Help</h2>
+        <p>Stuck on this puzzle? Call Dad — he can see your screen and talk it through with you.</p>
+        <div id="help-question"></div>
+        <div class="share-steps">
+            <strong>To share your screen:</strong><br>
+            1. In the FaceTime call, click the <strong>share button</strong><br>
+            2. Click <strong>Screen</strong> — Dad will see this puzzle page
+        </div>
+        <div id="help-setup" style="display:none;">
+            <p><strong>One-time setup (Dad does this once):</strong> type Dad's phone number or Apple ID. It is saved only on this Mac — never in the app.</p>
+            <input type="text" id="help-target-input" placeholder="Dad's number or Apple ID">
+            <button class="btn" id="help-save-btn">Save</button>
+        </div>
+        <div id="help-call-area" style="display:none;">
+            <p>Calling: <strong id="help-target-masked"></strong> <a href="#" id="help-change-link">(change)</a></p>
+            <div class="btn-row" style="justify-content:flex-start;">
+                <button class="btn" id="help-call-btn">📞 FaceTime Dad</button>
+                <button class="btn secondary" id="help-copy-btn">📋 Copy this puzzle for Dad</button>
+            </div>
+            <p id="help-copy-status" style="font-size:0.92rem;"></p>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start; margin-top:14px;">
+            <button class="btn secondary" id="help-close-btn">← Back to the puzzle</button>
+        </div>
+    </div>
+</div>
+<div id="help-resume-bar">📞 This is your puzzle page — Dad can see it now. Tap here when you finish the call ✅</div>
+
+<script src="chess-lib.js"></script>
+<script src="questions-chess.js"></script>
+<script>
+// ================= Progress tracking (same system as the other sections) =================
+const PROGRESS_KEY = "martyProgressV1";
+const PROGRESS_SECTION = "chess";
+let progressRecorded = false;
+function progressLoadLocal() {
+    try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.records)) return d; }
+    } catch (e) {}
+    return { records: [] };
+}
+function progressSaveLocal(data) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function progressMerge(a, b) {
+    const seen = {}, out = [];
+    (a || []).concat(b || []).forEach(function (r) {
+        if (!r || typeof r.ts !== "number") return;
+        const k = [r.section, r.ts, r.title, r.correct, r.total].join("|");
+        if (seen[k]) return; seen[k] = 1; out.push(r);
+    });
+    out.sort(function (x, y) { return x.ts - y.ts; });
+    return out.slice(-300);
+}
+function progressIdb() {
+    return new Promise(function (resolve, reject) {
+        const req = indexedDB.open("martyProgressDB", 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore("handles"); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+    });
+}
+async function progressGetHandle() {
+    try {
+        const db = await progressIdb();
+        return await new Promise(function (resolve) {
+            const g = db.transaction("handles", "readonly").objectStore("handles").get("progressFile");
+            g.onsuccess = function () { resolve(g.result || null); };
+            g.onerror = function () { resolve(null); };
+        });
+    } catch (e) { return null; }
+}
+async function progressReadFile(handle) {
+    const text = await (await handle.getFile()).text();
+    if (!text || !text.trim()) return { records: [] };
+    const d = JSON.parse(text);
+    return (d && Array.isArray(d.records)) ? d : { records: [] };
+}
+async function progressWriteFile(handle, data) {
+    const writable = await handle.createWritable();
+    await writable.write(JSON.stringify(data, null, 2));
+    await writable.close();
+}
+async function progressSyncFile(askPermission) {
+    if (!window.showSaveFilePicker) return "unsupported";
+    const handle = await progressGetHandle();
+    if (!handle) return "no-file";
+    try {
+        let perm = await handle.queryPermission({ mode: "readwrite" });
+        if (perm !== "granted" && askPermission) perm = await handle.requestPermission({ mode: "readwrite" });
+        if (perm !== "granted") return "needs-permission";
+        const fileData = await progressReadFile(handle);
+        const merged = { records: progressMerge(fileData.records, progressLoadLocal().records) };
+        await progressWriteFile(handle, merged);
+        progressSaveLocal(merged);
+        return "synced";
+    } catch (e) { return "error"; }
+}
+function recordChessCompletion(title, correct, total, levelNum) {
+    if (progressRecorded) return;
+    progressRecorded = true;
+    try {
+        const data = progressLoadLocal();
+        data.records.push({ section: PROGRESS_SECTION, title: title, correct: correct, total: total, level: levelNum, ts: Date.now() });
+        data.records = data.records.slice(-300);
+        progressSaveLocal(data);
+    } catch (e) { /* tracking is a bonus, never block the game */ }
+    try {
+        const p = progressSyncFile(false);
+        if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+}
+
+// ================= Board rendering =================
+const GLYPHS = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' }, b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+const PIECE_NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+const FILES = 'abcdefgh';
+
+function renderBoard(container, game, opts) {
+    opts = opts || {};
+    const orientation = opts.orientation || 'w';
+    const selected = opts.selected || null;
+    const targets = opts.targets || [];           // [{to, capture}]
+    const marks = opts.marks || {};               // square -> css class
+    const board = game.board();                    // [rank8 ... rank1], each [a..h]
+    container.innerHTML = '';
+    const ranks = orientation === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
+    const files = orientation === 'w' ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
+    ranks.forEach(function (rank, ri) {
+        files.forEach(function (file, fi) {
+            const sq = FILES[file] + rank;
+            const cell = document.createElement('div');
+            const isDark = (file + (rank - 1)) % 2 === 0;
+            cell.className = 'sq ' + (isDark ? 'dark' : 'light');
+            cell.dataset.square = sq;
+            if (sq === selected) cell.classList.add('selected');
+            if (marks[sq]) cell.classList.add(marks[sq]);
+            const piece = board[8 - rank][file];
+            if (piece) {
+                const span = document.createElement('span');
+                span.className = 'piece ' + piece.color;
+                span.textContent = GLYPHS[piece.color][piece.type];
+                cell.appendChild(span);
+            }
+            const t = targets.find(function (x) { return x.to === sq; });
+            if (t) {
+                const dot = document.createElement('span');
+                dot.className = t.capture ? 'ring' : 'dot';
+                cell.appendChild(dot);
+            }
+            if (fi === 0) {
+                const c = document.createElement('span');
+                c.className = 'coord rank'; c.textContent = rank;
+                cell.appendChild(c);
+            }
+            if (ri === ranks.length - 1) {
+                const c = document.createElement('span');
+                c.className = 'coord file'; c.textContent = FILES[file];
+                cell.appendChild(c);
+            }
+            container.appendChild(cell);
+        });
+    });
+    if (opts.onSquare) {
+        container.onclick = function (e) {
+            const el = e.target.closest('.sq');
+            if (el) opts.onSquare(el.dataset.square);
+        };
+    } else {
+        container.onclick = null;
+    }
+}
+
+function applyUci(game, uci) {
+    return game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length > 4 ? uci[4] : undefined });
+}
+function uciOf(from, to, promotion) { return from + to + (promotion || ''); }
+
+// ================= Views =================
+const views = ['roadmap-view', 'intro-view', 'trainer-view', 'scorecard-view'];
+function showView(id) {
+    views.forEach(function (v) { document.getElementById(v).style.display = (v === id) ? '' : 'none'; });
+    window.scrollTo(0, 0);
+}
+
+// ================= Roadmap =================
+function fmtDate(ts) { return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
+function renderRoadmap() {
+    const list = document.getElementById('level-list');
+    list.innerHTML = '';
+    const records = progressLoadLocal().records.filter(function (r) { return r.section === 'chess'; });
+    chessConfig.levels.forEach(function (level) {
+        const playable = !level.comingSoon && level.puzzles && level.puzzles.length;
+        const card = document.createElement(playable ? 'button' : 'div');
+        card.className = 'level-card' + (playable ? '' : ' locked');
+        let stateHtml;
+        if (playable) {
+            const mine = records.filter(function (r) { return r.level === level.id; });
+            stateHtml = mine.length
+                ? '✅ Last: ' + mine[mine.length - 1].correct + '/' + mine[mine.length - 1].total + ' · ' + fmtDate(mine[mine.length - 1].ts)
+                : '▶ Start';
+        } else {
+            stateHtml = '🔒 Coming soon';
+        }
+        card.innerHTML =
+            '<span class="level-top"><span class="level-icon">' + level.icon + '</span>' +
+            '<span><span class="level-num">Level ' + level.id + '</span><br><span class="level-name">' + level.name + '</span></span>' +
+            '<span class="level-state">' + stateHtml + '</span></span>' +
+            '<span class="level-tag">' + level.tagline + '</span>';
+        if (playable) card.addEventListener('click', function () { openIntro(level); });
+        list.appendChild(card);
+    });
+    showView('roadmap-view');
+}
+
+// ================= Intro / Discover lesson =================
+let introLevel = null, exampleGame = null, examplePlayed = false;
+function openIntro(level) {
+    introLevel = level;
+    examplePlayed = false;
+    document.getElementById('intro-title').textContent = level.icon + ' Level ' + level.id + ': ' + level.name;
+    document.getElementById('intro-story').textContent = level.intro.story;
+    document.getElementById('intro-concept').textContent = level.intro.concept;
+    document.getElementById('example-note').textContent = level.intro.beforeNote;
+    document.getElementById('example-btn').disabled = false;
+    exampleGame = new Chess(level.intro.fen);
+    renderBoard(document.getElementById('example-board'), exampleGame, { orientation: exampleGame.turn() });
+    showView('intro-view');
+}
+document.getElementById('example-btn').addEventListener('click', function () {
+    if (!exampleGame || examplePlayed) return;
+    examplePlayed = true;
+    this.disabled = true;
+    const moves = introLevel.intro.moves.slice();
+    const step = function () {
+        if (!moves.length) {
+            document.getElementById('example-note').textContent = introLevel.intro.afterNote;
+            return;
+        }
+        const mv = applyUci(exampleGame, moves.shift());
+        renderBoard(document.getElementById('example-board'), exampleGame, {
+            orientation: introLevel.introOrientation || 'w',
+            marks: marksFor(mv)
+        });
+        setTimeout(step, 800);
+    };
+    step();
+});
+function marksFor(mv) {
+    const m = {};
+    if (mv) { m[mv.from] = 'lastmove'; m[mv.to] = 'lastmove'; }
+    return m;
+}
+document.getElementById('start-puzzles-btn').addEventListener('click', function () { startSession(introLevel); });
+document.getElementById('intro-back-btn').addEventListener('click', renderRoadmap);
+
+// ================= Trainer =================
+const SESSION_SIZE = 8;
+let session = null;
+
+function startSession(level) {
+    progressRecorded = false;
+    const pool = level.puzzles.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    session = { level: level, puzzles: pool.slice(0, Math.min(SESSION_SIZE, pool.length)), idx: 0, results: [], cur: null };
+    loadPuzzle(0);
+    showView('trainer-view');
+}
+
+function loadPuzzle(i) {
+    const p = session.puzzles[i];
+    const game = new Chess(p.fen);
+    const probe = new Chess(p.fen);
+    applyUci(probe, p.moves[0]);
+    const playerColor = probe.turn();
+    session.cur = {
+        puzzle: p, game: game, playerColor: playerColor,
+        line: p.moves.slice(1), step: 0,
+        selected: null, targets: [], wrong: 0, hintUsed: false, hintStage: 0, shown: false, state: 'setup'
+    };
+    document.getElementById('chip-level').textContent = session.level.icon + ' Level ' + session.level.id + ': ' + session.level.name;
+    document.getElementById('chip-progress').textContent = 'Puzzle ' + (i + 1) + ' of ' + session.puzzles.length;
+    updateSolvedChip();
+    document.getElementById('goal-banner').textContent = session.level.goal + (playerColor === 'w' ? ' White to move.' : ' Black to move.');
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('hint-btn').disabled = false;
+    document.getElementById('show-btn').disabled = false;
+    setStatus('Watch closely — your opponent is making a move…');
+    drawBoard();
+    setTimeout(function () {
+        if (!session || !session.cur || session.cur.state !== 'setup') return;
+        const mv = applyUci(game, p.moves[0]);
+        session.cur.state = 'play';
+        session.cur.lastMarks = marksFor(mv);
+        drawBoard();
+        setStatus('Your move! Tap one of your pieces, then tap where it should go.');
+    }, 900);
+}
+
+function updateSolvedChip() {
+    const solved = session.results.filter(function (r) { return r !== 'shown'; }).length;
+    document.getElementById('chip-solved').textContent = '✅ Solved: ' + solved;
+}
+function setStatus(t) { document.getElementById('status-line').textContent = t; }
+
+function drawBoard(extraMarks) {
+    const cur = session.cur;
+    const marks = Object.assign({}, cur.lastMarks || {}, extraMarks || {});
+    if (cur.hintFrom) marks[cur.hintFrom] = 'selected';
+    renderBoard(document.getElementById('board'), cur.game, {
+        orientation: cur.playerColor,
+        selected: cur.selected,
+        targets: cur.targets,
+        marks: marks,
+        onSquare: onSquareTap
+    });
+}
+
+function onSquareTap(sq) {
+    const cur = session.cur;
+    if (!cur || cur.state !== 'play') return;
+    if (cur.selected && cur.targets.some(function (t) { return t.to === sq; })) {
+        attemptMove(cur.selected, sq);
+        return;
+    }
+    const piece = cur.game.get(sq);
+    if (piece && piece.color === cur.playerColor) {
+        cur.selected = sq;
+        cur.targets = cur.game.moves({ square: sq, verbose: true }).map(function (m) {
+            return { to: m.to, capture: !!m.captured || (m.flags && m.flags.indexOf('e') >= 0) };
+        });
+    } else {
+        cur.selected = null;
+        cur.targets = [];
+    }
+    drawBoard();
+}
+
+function attemptMove(from, to) {
+    const cur = session.cur;
+    const piece = cur.game.get(from);
+    let promo;
+    if (piece && piece.type === 'p' && (to[1] === '8' || to[1] === '1')) promo = 'q';
+    const uci = uciOf(from, to, promo);
+    const expected = cur.line[cur.step];
+    cur.selected = null;
+    cur.targets = [];
+    if (uci === expected) {
+        const mv = applyUci(cur.game, uci);
+        cur.lastMarks = marksFor(mv);
+        cur.step++;
+        drawBoard({ [to]: 'good' });
+        if (cur.step >= cur.line.length) {
+            finishPuzzle(false);
+        } else {
+            setStatus('Yes! That\'s the move. Watch the reply…');
+            cur.state = 'reply';
+            setTimeout(function () {
+                const reply = applyUci(cur.game, cur.line[cur.step]);
+                cur.step++;
+                cur.lastMarks = marksFor(reply);
+                cur.state = 'play';
+                drawBoard();
+                setStatus('Your move again!');
+            }, 800);
+        }
+    } else {
+        cur.wrong++;
+        drawBoard({ [to]: 'wrong' });
+        if (cur.wrong >= 2) {
+            setStatus('Not that one. Tap 💡 Hint and I\'ll point at the piece that can do it.');
+        } else {
+            setStatus('Hmm, that move doesn\'t work here. Try another piece!');
+        }
+    }
+}
+
+function finishPuzzle(wasShown) {
+    const cur = session.cur;
+    cur.state = 'done';
+    const clean = !wasShown && !cur.shown && cur.wrong === 0 && !cur.hintUsed;
+    session.results.push(wasShown || cur.shown ? 'shown' : (clean ? 'clean' : 'helped'));
+    updateSolvedChip();
+    document.getElementById('hint-btn').disabled = true;
+    document.getElementById('show-btn').disabled = true;
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = (session.idx + 1 >= session.puzzles.length) ? 'Finish 🏁' : 'Next puzzle →';
+    nextBtn.style.display = '';
+    if (wasShown || cur.shown) {
+        setStatus('That was the move! Watch how it works — you\'ll spot it next time. 💪');
+    } else if (clean) {
+        setStatus(session.level.id === 1 ? '✅ CHECKMATE! Brilliant — you found it all by yourself! 🎉' : '✅ You got it — all by yourself! 🎉');
+    } else {
+        setStatus('✅ Solved! Great fighting — hints are how grandmasters learn too.');
+    }
+}
+
+document.getElementById('hint-btn').addEventListener('click', function () {
+    const cur = session.cur;
+    if (!cur || cur.state !== 'play') return;
+    cur.hintUsed = true;
+    const expected = cur.line[cur.step];
+    const from = expected.slice(0, 2), to = expected.slice(2, 4);
+    const piece = cur.game.get(from);
+    cur.hintFrom = from;
+    if (cur.hintStage === 0) {
+        cur.hintStage = 1;
+        setStatus('💡 Hint: your ' + PIECE_NAMES[piece.type] + ' on ' + from + ' can make the winning move.');
+    } else {
+        cur.targets = [{ to: to, capture: !!cur.game.get(to) }];
+        setStatus('💡 Hint: move your ' + PIECE_NAMES[piece.type] + ' from ' + from + ' to ' + to + '.');
+    }
+    drawBoard();
+});
+
+document.getElementById('show-btn').addEventListener('click', function () {
+    const cur = session.cur;
+    if (!cur || cur.state !== 'play') return;
+    cur.shown = true;
+    cur.selected = null;
+    cur.targets = [];
+    const mv = applyUci(cur.game, cur.line[cur.step]);
+    cur.step++;
+    cur.lastMarks = marksFor(mv);
+    drawBoard({ [mv.to]: 'good' });
+    setStatus('👀 The move was ' + mv.san + '. ' + (session.level.id === 1 ? 'See how the king has nowhere to run?' : 'See how the piece was won?'));
+    if (cur.step >= cur.line.length) {
+        setTimeout(function () { finishPuzzle(true); }, 900);
+    } else {
+        cur.state = 'reply';
+        setTimeout(function () {
+            const reply = applyUci(cur.game, cur.line[cur.step]);
+            cur.step++;
+            cur.lastMarks = marksFor(reply);
+            drawBoard();
+            finishPuzzle(true);
+        }, 900);
+    }
+});
+
+document.getElementById('next-btn').addEventListener('click', function () {
+    session.idx++;
+    if (session.idx >= session.puzzles.length) {
+        showScorecard();
+    } else {
+        loadPuzzle(session.idx);
+    }
+});
+document.getElementById('quit-btn').addEventListener('click', renderRoadmap);
+document.getElementById('score-roadmap-btn').addEventListener('click', renderRoadmap);
+document.getElementById('again-btn').addEventListener('click', function () { startSession(session.level); });
+
+// ================= Scorecard =================
+function showScorecard() {
+    const total = session.puzzles.length;
+    const correct = session.results.filter(function (r) { return r !== 'shown'; }).length;
+    const clean = session.results.filter(function (r) { return r === 'clean'; }).length;
+    document.getElementById('score-summary').textContent = 'You solved ' + correct + ' of ' + total + ' puzzles' + (clean ? ' — ' + clean + ' with no help at all!' : '!');
+    document.getElementById('score-message').textContent =
+        correct === total ? 'A perfect quest! The Knight School salutes you. 🏆' :
+        correct >= total - 2 ? 'Strong work, knight! One more run and this level is yours.' :
+        'Good exploring! Every puzzle you try makes the patterns easier to spot next time.';
+    const grid = document.getElementById('score-grid');
+    grid.innerHTML = '';
+    session.results.forEach(function (r) {
+        const cell = document.createElement('div');
+        cell.className = 'score-cell';
+        cell.textContent = r === 'clean' ? '⭐' : (r === 'helped' ? '✅' : '👀');
+        cell.title = r === 'clean' ? 'Solved with no help' : (r === 'helped' ? 'Solved with a hint or a retry' : 'Answer was shown');
+        grid.appendChild(cell);
+    });
+    recordChessCompletion('♟️ Chess Academy — Level ' + session.level.id + ': ' + session.level.name, correct, total, session.level.id);
+    showView('scorecard-view');
+}
+
+// ================= Ask Dad =================
+const ASK_DAD_KEY = 'askDadFaceTimeTarget';
+function helpText() {
+    if (session && session.cur && document.getElementById('trainer-view').style.display !== 'none') {
+        return 'Marty needs help! ♟️ Chess Academy — Level ' + session.level.id + ' (' + session.level.name + '), Puzzle ' +
+            (session.idx + 1) + ' of ' + session.puzzles.length + ': ' + session.level.goal;
+    }
+    return 'Marty needs help! ♟️ Chess Academy — choosing a level on the roadmap.';
+}
+function maskedTarget(t) {
+    if (!t) return '';
+    return t.length <= 4 ? '••••' : '••••' + t.slice(-4);
+}
+function refreshHelpArea() {
+    const target = localStorage.getItem(ASK_DAD_KEY);
+    document.getElementById('help-setup').style.display = target ? 'none' : '';
+    document.getElementById('help-call-area').style.display = target ? '' : 'none';
+    if (target) document.getElementById('help-target-masked').textContent = maskedTarget(target);
+}
+document.getElementById('ask-dad-btn').addEventListener('click', function () {
+    document.getElementById('help-question').textContent = helpText();
+    document.getElementById('help-copy-status').textContent = '';
+    refreshHelpArea();
+    document.getElementById('help-overlay').style.display = 'flex';
+});
+document.getElementById('help-close-btn').addEventListener('click', function () {
+    document.getElementById('help-overlay').style.display = 'none';
+});
+document.getElementById('help-save-btn').addEventListener('click', function () {
+    const v = document.getElementById('help-target-input').value.trim();
+    if (v) { localStorage.setItem(ASK_DAD_KEY, v); refreshHelpArea(); }
+});
+document.getElementById('help-change-link').addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('help-setup').style.display = '';
+    document.getElementById('help-call-area').style.display = 'none';
+});
+document.getElementById('help-call-btn').addEventListener('click', function () {
+    const target = localStorage.getItem(ASK_DAD_KEY) || '';
+    document.getElementById('help-overlay').style.display = 'none';
+    document.getElementById('help-resume-bar').style.display = 'block';
+    window.location.href = 'facetime://' + target;
+});
+document.getElementById('help-resume-bar').addEventListener('click', function () {
+    this.style.display = 'none';
+});
+document.getElementById('help-copy-btn').addEventListener('click', function () {
+    const text = helpText();
+    const done = function () { document.getElementById('help-copy-status').textContent = '📋 Copied! Paste it in a message to Dad.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+// ================= Go =================
+renderRoadmap();
+</script>
+</body>
+</html>

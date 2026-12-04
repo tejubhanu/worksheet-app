@@ -74,6 +74,13 @@
                 <span class="progress" id="progress-coding"></span>
                 <span class="go">Start Coding →</span>
             </a>
+            <a class="choice" href="chess.html">
+                <span class="icon">♟️</span>
+                <span class="name">Chess Academy</span>
+                <span class="desc">Knight School! Learn checkmates, sneaky tactics and grandmaster strategies on a real board.</span>
+                <span class="progress" id="progress-chess"></span>
+                <span class="go">Start Chess →</span>
+            </a>
         </div>
         <h2 style="font-size:1.3rem; letter-spacing:0.12em; opacity:0.85; margin:34px 0 16px;">🎮 FUN</h2>
         <div class="choices">
@@ -173,7 +180,7 @@ function shortTitle(t) {
     return t.length > 42 ? t.slice(0, 42) + "…" : t;
 }
 function renderBadges(records) {
-    ["math", "reading", "coding"].forEach(function (section) {
+    ["math", "reading", "coding", "chess"].forEach(function (section) {
         const el = document.getElementById("progress-" + section);
         if (!el) return;
         const mine = records.filter(function (r) { return r.section === section; });
