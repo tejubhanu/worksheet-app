@@ -746,6 +746,102 @@
             }
         }
 
+
+        // --- Progress tracking: a real file on this Mac + browser-storage fallback ---
+        const PROGRESS_KEY = "martyProgressV1";
+        const PROGRESS_SECTION = "coding";
+        let progressRecorded = false;
+        function progressLoadLocal() {
+            try {
+                const raw = localStorage.getItem(PROGRESS_KEY);
+                if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.records)) return d; }
+            } catch (e) {}
+            return { records: [] };
+        }
+        function progressSaveLocal(data) {
+            try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch (e) {}
+        }
+        function progressMerge(a, b) {
+            const seen = {}, out = [];
+            (a || []).concat(b || []).forEach(function (r) {
+                if (!r || typeof r.ts !== "number") return;
+                const k = [r.section, r.ts, r.title, r.correct, r.total].join("|");
+                if (seen[k]) return; seen[k] = 1; out.push(r);
+            });
+            out.sort(function (x, y) { return x.ts - y.ts; });
+            return out.slice(-300);
+        }
+        function progressIdb() {
+            return new Promise(function (resolve, reject) {
+                const req = indexedDB.open("martyProgressDB", 1);
+                req.onupgradeneeded = function () { req.result.createObjectStore("handles"); };
+                req.onsuccess = function () { resolve(req.result); };
+                req.onerror = function () { reject(req.error); };
+            });
+        }
+        async function progressGetHandle() {
+            try {
+                const db = await progressIdb();
+                return await new Promise(function (resolve) {
+                    const g = db.transaction("handles", "readonly").objectStore("handles").get("progressFile");
+                    g.onsuccess = function () { resolve(g.result || null); };
+                    g.onerror = function () { resolve(null); };
+                });
+            } catch (e) { return null; }
+        }
+        async function progressSetHandle(handle) {
+            try {
+                const db = await progressIdb();
+                db.transaction("handles", "readwrite").objectStore("handles").put(handle, "progressFile");
+            } catch (e) {}
+        }
+        async function progressReadFile(handle) {
+            const text = await (await handle.getFile()).text();
+            if (!text || !text.trim()) return { records: [] };
+            const d = JSON.parse(text);
+            return (d && Array.isArray(d.records)) ? d : { records: [] };
+        }
+        async function progressWriteFile(handle, data) {
+            const writable = await handle.createWritable();
+            await writable.write(JSON.stringify(data, null, 2));
+            await writable.close();
+        }
+        // Merge the browser copy and the file copy both ways. Returns a status string.
+        async function progressSyncFile(askPermission) {
+            if (!window.showSaveFilePicker) return "unsupported";
+            const handle = await progressGetHandle();
+            if (!handle) return "no-file";
+            try {
+                let perm = await handle.queryPermission({ mode: "readwrite" });
+                if (perm !== "granted" && askPermission) perm = await handle.requestPermission({ mode: "readwrite" });
+                if (perm !== "granted") return "needs-permission";
+                const fileData = await progressReadFile(handle);
+                const merged = { records: progressMerge(fileData.records, progressLoadLocal().records) };
+                await progressWriteFile(handle, merged);
+                progressSaveLocal(merged);
+                return "synced";
+            } catch (e) { return "error"; }
+        }
+        function recordCompletion(correct, total) {
+            if (progressRecorded) return;
+            progressRecorded = true;
+            try {
+                const title = (typeof missionConfig !== 'undefined' && missionConfig.themeTitle) ? missionConfig.themeTitle : document.title;
+                let level = null;
+                if (typeof adaptiveState !== 'undefined' && adaptiveState) {
+                    level = (adaptiveState.levelHistory && adaptiveState.levelHistory.length) ? adaptiveState.levelHistory[adaptiveState.levelHistory.length - 1] : adaptiveState.level;
+                }
+                const data = progressLoadLocal();
+                data.records.push({ section: PROGRESS_SECTION, title: title, correct: correct, total: total, level: level, ts: Date.now() });
+                data.records = data.records.slice(-300);
+                progressSaveLocal(data);
+            } catch (e) { /* tracking is a bonus, never block the game */ }
+            try {
+                const p = progressSyncFile(false);
+                if (p && p.catch) p.catch(function () {});
+            } catch (e) {}
+        }
+
         function showScorecard() {
             clearInterval(globalTimerInterval);
             clearInterval(questionTimerInterval);
@@ -768,6 +864,7 @@
 
             let percentage = Math.round((correctCount / total) * 100);
             document.getElementById('score-summary').innerText = `You got ${correctCount} out of ${total} correct (${percentage}%)!`;
+            if (!isReviewMode) { recordCompletion(correctCount, total); }
             if (adaptiveState) {
                 const finalLevel = adaptiveState.levelHistory.length ? adaptiveState.levelHistory[adaptiveState.levelHistory.length - 1] : adaptiveState.level;
                 const byDomain = {};

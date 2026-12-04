@@ -38,6 +38,13 @@
     .desc { font-size: 1rem; opacity: 0.9; display: block; line-height: 1.45; }
     .go { display: inline-block; margin-top: 20px; padding: 10px 26px; border-radius: 999px; background: #fff; color: #312e81; font-weight: 700; font-size: 1.05rem; }
     footer { margin-top: 36px; font-size: 0.9rem; opacity: 0.75; }
+    .progress { display: block; margin-top: 14px; font-size: 0.92rem; line-height: 1.45; background: rgba(0,0,0,0.28); border-radius: 12px; padding: 8px 10px; }
+    .progress:empty { display: none; }
+    .file-panel { margin: 34px auto 0; max-width: 704px; background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 20px 24px; }
+    .file-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .file-status { font-size: 0.98rem; opacity: 0.92; line-height: 1.45; }
+    .file-btn { margin-top: 12px; padding: 9px 22px; border: none; border-radius: 999px; background: #fff; color: #312e81; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .file-btn:hover { background: #e0e7ff; }
 </style>
 </head>
 <body>
@@ -50,18 +57,21 @@
                 <span class="icon">🔢</span>
                 <span class="name">Math &amp; Logic</span>
                 <span class="desc">Number puzzles, logic challenges and robot missions. Bolt &amp; the Sky Harbor awaits!</span>
+                <span class="progress" id="progress-math"></span>
                 <span class="go">Start Math →</span>
             </a>
             <a class="choice" href="reading.html">
                 <span class="icon">📚</span>
                 <span class="name">Reading</span>
                 <span class="desc">NWEA MAP Reading practice. 43 questions that get harder when you're right — and easier when you're not.</span>
+                <span class="progress" id="progress-reading"></span>
                 <span class="go">Start Reading →</span>
             </a>
             <a class="choice" href="coding.html">
                 <span class="icon">🤖</span>
                 <span class="name">Coding &amp; Robots</span>
                 <span class="desc">Loops, conditionals, variables and debugging with Bolt. 30 adaptive questions — climb from First Steps to Junior Programmer!</span>
+                <span class="progress" id="progress-coding"></span>
                 <span class="go">Start Coding →</span>
             </a>
         </div>
@@ -74,7 +84,163 @@
                 <span class="go">Play Games →</span>
             </a>
         </div>
+        <div class="file-panel">
+            <div class="file-title">💾 Progress file</div>
+            <p class="file-status" id="file-status">Checking…</p>
+            <button type="button" class="file-btn" id="file-connect-btn" style="display:none;">📁 Connect a progress file…</button>
+            <button type="button" class="file-btn" id="file-reconnect-btn" style="display:none;">🔓 Sync the progress file</button>
+        </div>
         <footer>One link for everything — bookmark this page and pick each time.</footer>
     </div>
+
+<script>
+// --- Progress tracking: badges + a real progress file on this Mac ---
+const PROGRESS_KEY = "martyProgressV1";
+function progressLoadLocal() {
+    try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.records)) return d; }
+    } catch (e) {}
+    return { records: [] };
+}
+function progressSaveLocal(data) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function progressMerge(a, b) {
+    const seen = {}, out = [];
+    (a || []).concat(b || []).forEach(function (r) {
+        if (!r || typeof r.ts !== "number") return;
+        const k = [r.section, r.ts, r.title, r.correct, r.total].join("|");
+        if (seen[k]) return; seen[k] = 1; out.push(r);
+    });
+    out.sort(function (x, y) { return x.ts - y.ts; });
+    return out.slice(-300);
+}
+function progressIdb() {
+    return new Promise(function (resolve, reject) {
+        const req = indexedDB.open("martyProgressDB", 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore("handles"); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+    });
+}
+async function progressGetHandle() {
+    try {
+        const db = await progressIdb();
+        return await new Promise(function (resolve) {
+            const g = db.transaction("handles", "readonly").objectStore("handles").get("progressFile");
+            g.onsuccess = function () { resolve(g.result || null); };
+            g.onerror = function () { resolve(null); };
+        });
+    } catch (e) { return null; }
+}
+async function progressSetHandle(handle) {
+    try {
+        const db = await progressIdb();
+        db.transaction("handles", "readwrite").objectStore("handles").put(handle, "progressFile");
+    } catch (e) {}
+}
+async function progressReadFile(handle) {
+    const text = await (await handle.getFile()).text();
+    if (!text || !text.trim()) return { records: [] };
+    const d = JSON.parse(text);
+    return (d && Array.isArray(d.records)) ? d : { records: [] };
+}
+async function progressWriteFile(handle, data) {
+    const writable = await handle.createWritable();
+    await writable.write(JSON.stringify(data, null, 2));
+    await writable.close();
+}
+async function progressSyncFile(askPermission) {
+    if (!window.showSaveFilePicker) return "unsupported";
+    const handle = await progressGetHandle();
+    if (!handle) return "no-file";
+    try {
+        let perm = await handle.queryPermission({ mode: "readwrite" });
+        if (perm !== "granted" && askPermission) perm = await handle.requestPermission({ mode: "readwrite" });
+        if (perm !== "granted") return "needs-permission";
+        const fileData = await progressReadFile(handle);
+        const merged = { records: progressMerge(fileData.records, progressLoadLocal().records) };
+        await progressWriteFile(handle, merged);
+        progressSaveLocal(merged);
+        return "synced";
+    } catch (e) { return "error"; }
+}
+function fmtDate(ts) { return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+function shortTitle(t) {
+    if (!t) return "a set";
+    t = String(t).replace(/\s+/g, " ").trim();
+    return t.length > 42 ? t.slice(0, 42) + "…" : t;
+}
+function renderBadges(records) {
+    ["math", "reading", "coding"].forEach(function (section) {
+        const el = document.getElementById("progress-" + section);
+        if (!el) return;
+        const mine = records.filter(function (r) { return r.section === section; });
+        if (!mine.length) { el.textContent = "⭐ Not played yet — be the first!"; return; }
+        const last = mine.reduce(function (a, b) { return (b.ts > a.ts) ? b : a; });
+        const days = Math.floor((Date.now() - last.ts) / 86400000);
+        const when = days <= 0 ? "today" : (days === 1 ? "yesterday" : fmtDate(last.ts));
+        let txt = "✅ Last: " + shortTitle(last.title) + " — " + last.correct + "/" + last.total + " · " + when + " · " + mine.length + (mine.length === 1 ? " set" : " sets") + " done";
+        if (last.level) txt += " · Level " + last.level;
+        if (days >= 7) txt += " · 🕐 " + days + " days — time to revisit!";
+        el.textContent = txt;
+    });
+}
+renderBadges(progressLoadLocal().records);
+(function () {
+    const statusEl = document.getElementById("file-status");
+    const connectBtn = document.getElementById("file-connect-btn");
+    const reconnectBtn = document.getElementById("file-reconnect-btn");
+    if (!statusEl || !connectBtn || !reconnectBtn) return;
+    function setStatus(t) { statusEl.textContent = t; }
+    if (!window.showSaveFilePicker) {
+        setStatus("This browser keeps progress in browser storage only — saving to a file is not supported here.");
+        return;
+    }
+    async function refresh() {
+        const handle = await progressGetHandle();
+        connectBtn.style.display = "none";
+        reconnectBtn.style.display = "none";
+        if (!handle) {
+            setStatus("Progress is kept in this browser for now. Connect a file on this Mac and it stays safe even if browser data is cleared.");
+            connectBtn.style.display = "";
+            return;
+        }
+        let perm = "prompt";
+        try { perm = await handle.queryPermission({ mode: "readwrite" }); } catch (e) {}
+        if (perm === "granted") {
+            const res = await progressSyncFile(false);
+            if (res === "synced") {
+                setStatus("✅ Progress is saved to “" + handle.name + "” on this Mac.");
+                renderBadges(progressLoadLocal().records);
+            } else {
+                setStatus("Progress file “" + handle.name + "” is connected, but syncing hit a snag — progress is still kept in this browser.");
+            }
+        } else {
+            setStatus("Progress file “" + handle.name + "” is connected — tap to sync it.");
+            reconnectBtn.style.display = "";
+        }
+    }
+    connectBtn.addEventListener("click", async function () {
+        try {
+            const handle = await window.showSaveFilePicker({
+                suggestedName: "marty-progress.json",
+                types: [{ description: "Marty progress file", accept: { "application/json": [".json"] } }]
+            });
+            await progressSetHandle(handle);
+            await progressSyncFile(true);
+            renderBadges(progressLoadLocal().records);
+        } catch (e) { /* the picker was closed — nothing to do */ }
+        refresh();
+    });
+    reconnectBtn.addEventListener("click", async function () {
+        await progressSyncFile(true);
+        renderBadges(progressLoadLocal().records);
+        refresh();
+    });
+    refresh();
+})();
+</script>
 </body>
 </html>
