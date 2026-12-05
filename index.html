@@ -74,6 +74,13 @@
                 <span class="progress" id="progress-coding"></span>
                 <span class="go">Start Coding →</span>
             </a>
+            <a class="choice" href="writing.html">
+                <span class="icon">✏️</span>
+                <span class="name">Writing &amp; Word Lab</span>
+                <span class="desc">Word adventures in the Word Wizard's Tower! Crack brand-new words hiding inside mini stories — 25 questions that climb when you're right.</span>
+                <span class="progress" id="progress-writing"></span>
+                <span class="go">Start Writing →</span>
+            </a>
             <a class="choice" href="chess.html">
                 <span class="icon">♟️</span>
                 <span class="name">Chess Academy</span>
@@ -180,7 +187,7 @@ function shortTitle(t) {
     return t.length > 42 ? t.slice(0, 42) + "…" : t;
 }
 function renderBadges(records) {
-    ["math", "reading", "coding", "chess"].forEach(function (section) {
+    ["math", "reading", "coding", "writing", "chess"].forEach(function (section) {
         const el = document.getElementById("progress-" + section);
         if (!el) return;
         const mine = records.filter(function (r) { return r.section === section; });
