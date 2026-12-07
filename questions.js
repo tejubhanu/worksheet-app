@@ -1,298 +1,300 @@
-// Marty's Worksheet — Mission 10: Bolt & the Sky Harbor
-// DRAFT — prepared 2026-11-29, NOT committed. For tomorrow (Mon Nov 30),
-// when Bhanu said the level goes back to the original/standard level
-// after Mission 9's easy confidence-builder day.
-// Story: Bolt leaves the Deep Sea Station and rises to a floating
-// sky harbor — airships, wind farms, cloud docks. New frontiers from
-// the 2026-11-25 cheat-sheet analysis: multiplying decimals, fraction
-// division (how many quarters in a whole), volume of a box, symmetry,
-// mean with a .5 answer, median of an even set, prime factorisation,
-// LCM/GCF, classic logic (Sudoku, always-true/counterexample,
-// cryptarithm, working backward, halving search), 7-switch binary,
-// XOR chains, grid loops, debugging, gears/belts/levers, wheel rollout.
-// Same rules as Missions 3-9: no per-question help field anywhere in
-// this file, short 'Tool' lines, explanations for Review.
-// 40 questions: 15 MCQ / 25 text. Every answer was checked by hand
-// while writing; verify again by node before committing.
+// Marty's Worksheet — Mission 11: Bolt & the Crystal Caves
+// Prepared 2026-12-07 at Bhanu's request: a new math mission ~20% EASIER
+// than the standard Mission 5/6/8/10 level. Same concept families as
+// Mission 10 (decimals, fractions, percent, geometry, data, number
+// theory, classic logic, robot/CS), but friendlier rounder numbers,
+// one less step per question, and 20 MCQ / 20 text (more multiple
+// choice than usual). Confidence callbacks included on purpose: the
+// Gauss pairing trick, a one-cell Sudoku, a 4-switch binary panel.
+// Story: Bolt descends into the Crystal Caves — glowing gem chambers,
+// mine carts, crystal gardens. Same rules as Missions 3-10: no
+// per-question help field anywhere, short 'Tool' lines, explanations
+// for Review Mode. Every answer checked while writing; re-verify by
+// node before committing.
 
 const missionConfig = {
-    themeTitle: "☁️ Bolt & the Sky Harbor",
-    themeColor: "linear-gradient(135deg, #1e3a8a 0%, #0284c7 55%, #7dd3fc 100%)",
-    themeIcon: "☁️",
+    themeTitle: "💎 Bolt & the Crystal Caves",
+    themeColor: "linear-gradient(135deg, #3b0764 0%, #7c3aed 55%, #c4b5fd 100%)",
+    themeIcon: "💎",
     showStreakCounter: true,
     streakCounter: true,
     enableStreakBonus: true,
     streakThreshold: 3,
     questions: [
-        // --- DOCK 1: DECIMAL SKIES & FRACTION DIVISION (Questions 1 - 5) ---
+        // --- CHAMBER 1: NUMBERS & OPERATIONS (Questions 1 - 8) ---
+        {
+            type: "mcq",
+            question: "<b>Tool: Quick Multiplication</b><br><i>How it works:</i> Multiply the digits, then place the zero: 48 × 5 is 48 × 10 ÷ 2 = 240.<br><br><b>Mission:</b> A mine cart carries 48 kg of crystals. The crew fills 5 carts. How many kilograms is that in total?",
+            options: ["230", "240", "254", "204"],
+            answer: "240",
+            explanation: "48 × 5 = 240. Trick: 48 × 10 = 480, and half of 480 is 240."
+        },
         {
             type: "text",
-            question: "<b>Tool: Decimal Times a Whole</b><br><i>How it works:</i> A decimal times a whole number is just repeated adding: 0.5 is a half, so 0.5 six times is three wholes.<br><br><b>Mission:</b> Each cloud crate weighs 0.5 kg. What do 6 crates weigh in kg?",
-            answer: "3",
-            explanation: "0.5 x 6 = 3 kg — six halves make three wholes."
+            question: "<b>Tool: Sharing Division</b><br><i>How it works:</i> Division splits a total into equal groups: 936 ÷ 4 asks how big each of 4 equal groups is.<br><br><b>Mission:</b> The cave crew collected 936 gems and packed them equally into 4 treasure chests. How many gems are in each chest?",
+            answer: "234",
+            explanation: "936 ÷ 4 = 234. Check: 234 × 4 = 936."
         },
         {
             type: "mcq",
-            question: "<b>Tool: NEW — Decimal Times Decimal</b><br><i>How it works:</i> Multiply the digits as if there were no decimal points (3 x 4 = 12), then put back two decimal places — one from each number. Tenths times tenths gives hundredths.<br><br><b>Mission:</b> What is 0.3 x 0.4?",
-            options: ["0.12", "0.7", "1.2", "0.07"],
-            answer: "0.12",
-            explanation: "3 x 4 = 12, and two decimal places in total gives 0.12."
+            question: "<b>Tool: Adding Decimals</b><br><i>How it works:</i> Line up the decimal points and add each column, just like whole numbers.<br><br><b>Mission:</b> One crystal weighs 7.5 grams and a second weighs 2.25 grams. What is their total weight in grams?",
+            options: ["9.25", "9.7", "9.75", "10.75"],
+            answer: "9.75",
+            explanation: "7.50 + 2.25 = 9.75. The decimal points stay in line."
         },
         {
             type: "text",
-            question: "<b>Tool: NEW — How Many Quarters?</b><br><i>How it works:</i> Dividing by a fraction asks how many of that piece fit inside: there are 4 quarters in every whole, so dividing by 1/4 is the same as multiplying by 4.<br><br><b>Mission:</b> Bolt has 2 whole sky-cakes. He cuts them into quarter-cake slices. How many quarter slices does he get?",
-            answer: "8",
-            explanation: "2 wholes x 4 quarters per whole = 8 slices. (2 divided by 1/4 is 8.)"
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Money Decimals</b><br><i>How it works:</i> 2.5 is two wholes and a half. Times 4, the halves pair up into wholes.<br><br><b>Mission:</b> A sky-ticket costs 2.5 coins. How much do 4 tickets cost?",
-            answer: "10",
-            explanation: "2.5 x 4 = 10 coins. (Four halves make two wholes, plus 2 x 4 = 8.)"
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Dividing by a Third</b><br><i>How it works:</i> Same move as the quarters: there are 3 thirds in every whole.<br><br><b>Mission:</b> What is 3 divided by 1/3?",
-            options: ["9", "1", "3", "6"],
-            answer: "9",
-            explanation: "3 wholes x 3 thirds per whole = 9. (3 divided by 1/3 is 9.)"
-        },
-
-        // --- DOCK 2: VOLUME, SYMMETRY & ANGLES (Questions 6 - 10) ---
-        {
-            type: "text",
-            question: "<b>Tool: NEW — Volume of a Box</b><br><i>How it works:</i> Volume is length x width x height — how many 1-unit cubes fit inside the box. Multiply in any order.<br><br><b>Mission:</b> A cargo crate is 5 m long, 3 m wide and 2 m high. What is its volume in cubic metres?",
-            answer: "30",
-            explanation: "5 x 3 x 2 = 30 cubic metres."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Triangle Area — Round 3</b><br><i>How it works:</i> Still half the rectangle: (base x height) / 2. Bigger numbers, same rule.<br><br><b>Mission:</b> A triangular sail has base 10 m and height 8 m. What is its area in square metres?",
-            options: ["40", "80", "18", "20"],
-            answer: "40",
-            explanation: "10 x 8 = 80, and half of that is 40 square metres."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Parallelogram Area — Round 2</b><br><i>How it works:</i> A parallelogram is base x height with NO halving — the triangle trap again.<br><br><b>Mission:</b> A slanted solar panel is a parallelogram with base 9 m and height 6 m. What is its area in square metres?",
-            answer: "54",
-            explanation: "9 x 6 = 54 square metres. No halving — that rule belongs to triangles only."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Angles Around a Point — Harder</b><br><i>How it works:</i> Angles around a point always add to 360 degrees, the full turn.<br><br><b>Mission:</b> Four wind vanes meet at a point with angles 120, 80, 70 and one unknown. What is the unknown angle?",
-            answer: "90",
-            explanation: "120 + 80 + 70 = 270. Full turn: 360 - 270 = 90 degrees."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: NEW — Lines of Symmetry</b><br><i>How it works:</i> A line of symmetry folds a shape onto itself exactly. A regular hexagon has a fold through every corner AND through every edge midpoint.<br><br><b>Mission:</b> How many lines of symmetry does a regular hexagon have?",
-            options: ["6", "3", "4", "2"],
-            answer: "6",
-            explanation: "Three folds through opposite corners and three through opposite edges: 6 lines in total."
-        },
-
-        // --- DOCK 3: DATA & CHANCE, ROUND 2 (Questions 11 - 15) ---
-        {
-            type: "text",
-            question: "<b>Tool: Mean of Four</b><br><i>How it works:</i> Add all the numbers, then divide by how many there are.<br><br><b>Mission:</b> Four airships carry 4, 7, 10 and 11 crates. What is the mean number of crates?",
-            answer: "8",
-            explanation: "4 + 7 + 10 + 11 = 32, and 32 / 4 = 8 crates."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: NEW — Median of an Even Set</b><br><i>How it works:</i> With an even count there is no single middle number — the median is halfway between the two middle numbers.<br><br><b>Mission:</b> The wind speeds are 3, 7, 9, 12, 15 and 20. What is the median?",
-            options: ["10.5", "9", "12", "10"],
-            answer: "10.5",
-            explanation: "The two middle numbers are 9 and 12. Halfway between them is (9 + 12) / 2 = 10.5."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Mean That Is Not Whole</b><br><i>How it works:</i> A mean does not have to be a whole number — sometimes the total splits with a half left over.<br><br><b>Mission:</b> What is the mean of 3, 5, 8 and 10? (Type it as a decimal, like 6.5)",
-            answer: "6.5",
-            explanation: "3 + 5 + 8 + 10 = 26, and 26 / 4 = 6.5."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Reading a Bar Graph</b><br><i>How it works:</i> Read each bar's height against the scale, then compare — the tallest bar wins.<br><br><b>Mission:</b> Rocket launches by day: Monday 5, Tuesday 8, Wednesday 6, Thursday 9. On which day were the MOST rockets launched?",
-            options: ["Thursday", "Tuesday", "Wednesday", "Monday"],
-            answer: "Thursday",
-            explanation: "Thursday's bar reaches 9 — taller than Tuesday's 8, Wednesday's 6 and Monday's 5."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Win Rate as a Percent — Round 2</b><br><i>How it works:</i> Wins divided by tries, scaled to out of 100. 15 out of 25 is the same rate as 60 out of 100.<br><br><b>Mission:</b> In sky races, Bolt won 15 out of 25. What is his win rate as a percent?",
-            answer: "60",
-            explanation: "15/25 = 3/5 = 60/100, so Bolt's win rate is 60%."
-        },
-
-        // --- DOCK 4: PRIMES, FACTORS, LCM & GCF (Questions 16 - 20) ---
-        {
-            type: "mcq",
-            question: "<b>Tool: NEW — Prime Factorisation</b><br><i>How it works:</i> Break a number into prime pieces only: 36 splits into 6 x 6, and each 6 splits into 2 x 3.<br><br><b>Mission:</b> Which is the prime factorisation of 36?",
-            options: ["2 x 2 x 3 x 3", "2 x 3 x 6", "4 x 9", "2 x 18"],
-            answer: "2 x 2 x 3 x 3",
-            explanation: "36 = 6 x 6 = (2 x 3) x (2 x 3) = 2 x 2 x 3 x 3. The other options still contain composite numbers."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: LCM — When Cycles Meet</b><br><i>How it works:</i> The LCM is the first number that is a multiple of BOTH numbers. List multiples until they meet.<br><br><b>Mission:</b> What is the lowest common multiple of 6 and 8?",
-            answer: "24",
-            explanation: "Multiples of 6: 6, 12, 18, 24. Multiples of 8: 8, 16, 24. They first meet at 24."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: GCF — Biggest Shared Factor</b><br><i>How it works:</i> List the factors of each number and take the biggest one they share.<br><br><b>Mission:</b> What is the greatest common factor of 18 and 24?",
-            answer: "6",
-            explanation: "Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Biggest shared: 6."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Prime Spotter</b><br><i>How it works:</i> A prime has exactly two factors: 1 and itself. Check each number for a divisor other than 1 and itself.<br><br><b>Mission:</b> Which of these numbers is PRIME?",
-            options: ["29", "27", "33", "39"],
-            answer: "29",
-            explanation: "27 = 3 x 9, 33 = 3 x 11, 39 = 3 x 13. Only 29 has no divisor except 1 and 29."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Flashing Beacons</b><br><i>How it works:</i> Two repeating cycles meet again after their LCM seconds.<br><br><b>Mission:</b> One beacon flashes every 9 seconds and another every 12 seconds. They flash together now. In how many seconds do they next flash together?",
-            answer: "36",
-            explanation: "Multiples of 9: 9, 18, 27, 36. Multiples of 12: 12, 24, 36. They meet at 36 seconds."
-        },
-
-        // --- DOCK 5: CLASSIC LOGIC RETURNS (Questions 21 - 25) ---
-        {
-            type: "text",
-            question: "<b>Tool: Sudoku Cell Hunt</b><br><i>How it works:</i> In 4x4 Sudoku each row and each column holds 1, 2, 3 and 4 exactly once. The missing cell must be the number its row AND its column are both missing.<br><br><b>Mission:</b> The grid: Row 1: 1, 2, 3, 4. Row 2: 3, 4, _, 2. Row 3: 2, 1, 4, 3. Row 4: 4, 3, 2, 1. What number goes in the blank in Row 2?",
-            answer: "1",
-            explanation: "Row 2 has 3, 4 and 2 — it is missing 1. Column 3 has 3, 4 and 2 — it is also missing 1. So the blank is 1."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: NEW — Always True or One Counterexample?</b><br><i>How it works:</i> A claim about ALL numbers dies with a single counterexample — one example that breaks it.<br><br><b>Mission:</b> Which of these claims is FALSE?",
-            options: ["The product of two odd numbers is even", "The sum of two even numbers is even", "The product of two even numbers is even", "An odd number plus an even number is odd"],
-            answer: "The product of two odd numbers is even",
-            explanation: "Counterexample: 3 x 5 = 15, which is odd — so the claim is false. Odd x odd is always odd."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Cryptarithm — Double It</b><br><i>How it works:</i> A letter stands for one digit everywhere it appears. Doubling a 3-digit number to reach 702 means the number itself is half of 702.<br><br><b>Mission:</b> In ABC + ABC = 702, each letter is a different digit. What is the number ABC?",
-            answer: "351",
-            explanation: "702 / 2 = 351, so A = 3, B = 5, C = 1 — three different digits. Check: 351 + 351 = 702."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Working Backward — Machine</b><br><i>How it works:</i> Undo the machine in reverse: the last step undoes first. The machine multiplies by 3, then subtracts 5.<br><br><b>Mission:</b> Bolt's machine multiplies a number by 3, then subtracts 5, and the output is 25. What number went in?",
-            answer: "10",
-            explanation: "Undo: 25 + 5 = 30, then 30 / 3 = 10. Check: 10 x 3 - 5 = 25."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Halving Search</b><br><i>How it works:</i> Each yes/no question splits the possible numbers in half. Track the range after every answer.<br><br><b>Mission:</b> Marty thinks of a number from 1 to 100. Greater than 50? YES. Greater than 75? NO. Greater than 62? YES. Greater than 68? NO. Which range must the number be in?",
-            options: ["63 to 68", "51 to 62", "69 to 75", "76 to 100"],
-            answer: "63 to 68",
-            explanation: "After the answers the number is above 62 and at most 68: 63, 64, 65, 66, 67 or 68."
-        },
-
-        // --- DOCK 6: COMPUTING — SKY SYSTEMS (Questions 26 - 30) ---
-        {
-            type: "text",
-            question: "<b>Tool: Seven-Switch Binary Panel</b><br><i>How it works:</i> Seven switches worth 64, 32, 16, 8, 4, 2, 1. ON switches add up; OFF switches add nothing.<br><br><b>Mission:</b> The panel shows 1-0-1-0-1-0-1 (switches 64, 32, 16, 8, 4, 2, 1 in order). How much power flows?",
-            answer: "85",
-            explanation: "64 + 16 + 4 + 1 = 85. The 32, 8 and 2 switches are OFF."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: XOR Gate</b><br><i>How it works:</i> XOR means 'exactly one': it outputs 1 only when the two inputs are DIFFERENT.<br><br><b>Mission:</b> An XOR gate gets inputs 1 and 0. What is its output?",
-            options: ["1", "0", "2", "It depends"],
-            answer: "1",
-            explanation: "The inputs are different (1 and 0), so XOR outputs 1."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Grid Loop — Three Turns</b><br><i>How it works:</i> Run the loop step by step: forward 2, turn right, and repeat. Track the position AND the facing after each turn.<br><br><b>Mission:</b> Bolt starts at (0, 0) facing North and runs REPEAT 3: (forward 2, turn right). Where does he end? (Type it like (2, 0))",
-            answer: "(2, 0)",
-            explanation: "North to (0, 2), turn East to (2, 2), turn South to (2, 0). Three moves end at (2, 0), facing West."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Memory Counter</b><br><i>How it works:</i> A counter is a variable updated step by step — work through the program in order, one line at a time.<br><br><b>Mission:</b> The counter starts at 5. Then: add 7, multiply by 2, subtract 4. What is the counter now?",
-            answer: "20",
-            explanation: "5 + 7 = 12, then 12 x 2 = 24, then 24 - 4 = 20."
-        },
-        {
-            type: "mcq",
-            question: "<b>Tool: Debugging — Off By One</b><br><i>How it works:</i> If a loop ran fewer times than planned, the distance travelled tells you how many repeats actually happened.<br><br><b>Mission:</b> The program says REPEAT 4: forward 3. Bolt should travel 12 steps, but he only travelled 9. How many repeats actually ran?",
-            options: ["3", "4", "2", "5"],
-            answer: "3",
-            explanation: "9 / 3 = 3 repeats ran. One repeat was skipped — the classic off-by-one bug."
-        },
-
-        // --- DOCK 7: HOW THINGS WORK — WIND & GEARS (Questions 31 - 35) ---
-        {
-            type: "mcq",
-            question: "<b>Tool: Gear Ratios — Bigger</b><br><i>How it works:</i> Teeth divided by teeth is the speed multiplier: a 48-tooth gear driving a 12-tooth gear spins the small one 4 times per big turn.<br><br><b>Mission:</b> A 48-tooth gear drives a 12-tooth gear. The big gear turns 3 times. How many turns does the small gear make?",
-            options: ["12", "4", "9", "36"],
+            question: "<b>Tool: Decimal Times a Whole</b><br><i>How it works:</i> 0.4 means 4 tenths. 0.4 × 30 is the same as 4 × 3 with one decimal shift: 12.<br><br><b>Mission:</b> Each glow-shard is worth 0.4 cave coins. Bolt trades 30 shards. How many cave coins does he get?",
             answer: "12",
-            explanation: "48 / 12 = 4 turns per big turn. 4 x 3 = 12 turns."
+            explanation: "0.4 × 30 = 12. Think: 4 × 30 = 120, and one decimal place moves it to 12.0."
         },
         {
             type: "mcq",
-            question: "<b>Tool: Belt Drive Direction</b><br><i>How it works:</i> Meshed gears FLIP direction, but a belt does NOT flip — the driven pulley follows the driver.<br><br><b>Mission:</b> Two pulleys are joined by a belt. The driver pulley turns clockwise. Which way does the driven pulley turn?",
-            options: ["Clockwise", "Anticlockwise", "It does not turn", "It turns twice as fast"],
-            answer: "Clockwise",
-            explanation: "A belt drive keeps the direction: the driven pulley turns clockwise too."
+            question: "<b>Tool: Cave Temperatures (Negative Numbers)</b><br><i>How it works:</i> On the number line, start at −3 and climb 7 steps to the right: −3, −2, −1, 0, 1, 2, 3, 4.<br><br><b>Mission:</b> Deep in the cave it is −3 degrees. Near the crystal garden it is 7 degrees warmer. What is the temperature there?",
+            options: ["-4", "4", "10", "-10"],
+            answer: "4",
+            explanation: "−3 + 7 = 4. Climbing 7 from −3 passes 0 and lands on 4."
         },
         {
             type: "text",
-            question: "<b>Tool: Balance Lever</b><br><i>How it works:</i> A lever balances when weight x distance is equal on both sides.<br><br><b>Mission:</b> On the left, 6 kg sits 4 m from the pivot. On the right, a weight sits 3 m from the pivot. How many kg must it be to balance?",
-            answer: "8",
-            explanation: "Left side: 6 x 4 = 24. Right side needs 24 too: 24 / 3 = 8 kg."
+            question: "<b>Tool: Percent of a Round Number</b><br><i>How it works:</i> Percent means 'out of 100'. 15% of 200 is 15 out of every 100, twice: 15 × 2 = 30.<br><br><b>Mission:</b> The cave holds 200 lanterns, and 15% of them are crystal-powered. How many lanterns are crystal-powered?",
+            answer: "30",
+            explanation: "10% of 200 is 20 and 5% is 10, so 15% is 20 + 10 = 30."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Fraction of a Group</b><br><i>How it works:</i> 3/4 of 24: split 24 into 4 equal parts (6 each), then take 3 parts: 6 × 3 = 18.<br><br><b>Mission:</b> Bolt found 24 gems and gave 3/4 of them to the Crystal Keeper. How many gems did he give away?",
+            options: ["12", "18", "20", "32"],
+            answer: "18",
+            explanation: "24 ÷ 4 = 6 per part, and 3 parts is 6 × 3 = 18."
         },
         {
             type: "text",
-            question: "<b>Tool: Wheel Rollout</b><br><i>How it works:</i> Distance divided by circumference is the number of turns. Each turn rolls the wheel forward by one circumference.<br><br><b>Mission:</b> A wheel has circumference 2 m. How many full turns does it make to travel 30 m?",
-            answer: "15",
-            explanation: "30 / 2 = 15 turns."
-        },
-        {
-            type: "text",
-            question: "<b>Tool: Unit Rate — Probes</b><br><i>How it works:</i> Find the rate for ONE first, then scale up to any count.<br><br><b>Mission:</b> Six probes scan 36 items per minute. At the same rate, how many items per minute do 9 probes scan?",
-            answer: "54",
-            explanation: "One probe: 36 / 6 = 6 per minute. Nine probes: 9 x 6 = 54 per minute."
+            question: "<b>Tool: Adding Fractions</b><br><i>How it works:</i> 1/2 is the same as 2/4. With matching bottoms, just add the tops: 2/4 + 1/4 = 3/4.<br><br><b>Mission:</b> A tunnel is dug in two days: 1/2 of it on Monday and 1/4 on Tuesday. What fraction of the tunnel is dug? (Write it like 3/4)",
+            answer: "3/4",
+            explanation: "1/2 = 2/4, and 2/4 + 1/4 = 3/4."
         },
 
-        // --- DOCK 8: THE SKY HARBOR GAUNTLET (Questions 36 - 40) ---
+        // --- CHAMBER 2: FRACTIONS, DECIMALS & RATIOS (Questions 9 - 13) ---
         {
-            type: "text",
-            question: "<b>Gauntlet Lock 1: Percent Then Fraction</b><br><i>How it works:</i> Two tools in sequence: first the percent of the starting total, then a fraction of what REMAINS.<br><br><b>Mission:</b> The harbor stores 240 power units. It spends 25% of them, then spends 1/3 of what remains. How many units are left?",
-            answer: "120",
-            explanation: "25% of 240 is 60, leaving 180. Then 1/3 of 180 is 60, leaving 120 units."
+            type: "mcq",
+            question: "<b>Tool: Fraction vs Decimal</b><br><i>How it works:</i> Turn the fraction into a decimal to compare: 5/8 = 5 ÷ 8 = 0.625.<br><br><b>Mission:</b> Two crystals are weighed. One is 0.6 kg and the other is 5/8 kg. Which one is heavier?",
+            options: ["0.6 kg", "5/8 kg", "They are equal", "Impossible to tell"],
+            answer: "5/8 kg",
+            explanation: "5/8 = 0.625, and 0.625 is more than 0.6."
         },
         {
             type: "text",
-            question: "<b>Gauntlet Lock 2: Working Backward — Three Steps</b><br><i>How it works:</i> Undo every step in reverse order: halve undoes doubling, subtract undoes adding.<br><br><b>Mission:</b> Marty picks a number, doubles it, adds 18, then halves the result — and gets 29. What number did he pick?",
-            answer: "20",
-            explanation: "Undo: 29 x 2 = 58, then 58 - 18 = 40, then 40 / 2 = 20. Check: 20 doubled is 40, + 18 = 58, halved is 29."
+            question: "<b>Tool: Fraction Times a Whole</b><br><i>How it works:</i> 2/3 of a rope 9 metres long: 9 ÷ 3 = 3 per part, times 2 parts = 6.<br><br><b>Mission:</b> Bolt's climbing rope is 9 metres long. He uses 2/3 of it to cross a chasm. How many metres does he use?",
+            answer: "6",
+            explanation: "2/3 × 9 = 18/3 = 6 metres."
         },
         {
             type: "mcq",
-            question: "<b>Gauntlet Lock 3: Mastermind Returns</b><br><i>How it works:</i> Combine ALL the feedback before deciding — the third guess, where both digits are right but swapped, is the one that locks the order. The secret is a 2-digit code with different digits.<br><br><b>Mission:</b> Guess 4-7: one digit correct, right place. Guess 7-9: one digit correct, right place. Guess 9-4: BOTH digits correct, both in the wrong place. What is the code?",
-            options: ["49", "94", "47", "79"],
+            question: "<b>Tool: Dividing by a Fraction</b><br><i>How it works:</i> 'How many halves fit in 12?' Each whole holds 2 halves, so 12 wholes hold 24.<br><br><b>Mission:</b> A crystal slab is 12 metres long. Bolt cuts it into pieces of 1/2 metre. How many pieces does he get?",
+            options: ["6", "12", "24", "36"],
+            answer: "24",
+            explanation: "12 ÷ 1/2 = 12 × 2 = 24 pieces."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Decimal to Fraction</b><br><i>How it works:</i> 0.8 is 8 tenths = 8/10, and dividing top and bottom by 2 simplifies it to 4/5.<br><br><b>Mission:</b> A gem's shine rating is 0.8. Write 0.8 as a fraction in its simplest form (like 4/5).",
+            answer: "4/5",
+            explanation: "0.8 = 8/10 = 4/5 after dividing top and bottom by 2."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Simplifying a Ratio</b><br><i>How it works:</i> A ratio shrinks when both sides divide by the same number: 6:10 ÷ 2 = 3:5.<br><br><b>Mission:</b> A pouch holds 6 red gems and 4 blue gems. What is the ratio of red gems to ALL the gems, in its simplest form?",
+            options: ["6:10", "3:5", "6:4", "2:3"],
+            answer: "3:5",
+            explanation: "There are 10 gems in total, so red:total = 6:10, which simplifies to 3:5."
+        },
+
+        // --- CHAMBER 3: CRYSTAL GEOMETRY (Questions 14 - 19) ---
+        {
+            type: "text",
+            question: "<b>Tool: Perimeter</b><br><i>How it works:</i> Walk all the way around a rectangle: two lengths and two widths. 2 × (9 + 6) = 30.<br><br><b>Mission:</b> A crystal garden plot is 9 metres long and 6 metres wide. Bolt strings lights all the way around its edge. How many metres of lights does he need?",
+            answer: "30",
+            explanation: "Perimeter = 2 × (9 + 6) = 2 × 15 = 30 metres."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Area of a Square</b><br><i>How it works:</i> A square's area is side × side: 7 rows of 7 tiles.<br><br><b>Mission:</b> A square crystal tile has sides of 7 cm. What is its area in square centimetres?",
+            options: ["14", "28", "42", "49"],
             answer: "49",
-            explanation: "The third guess proves 9 and 4 are both in the code, swapped — so the code is 49. The other feedback agrees: 4 is in its right place in guess 1, and 9 is in its right place in guess 2."
+            explanation: "7 × 7 = 49 square centimetres."
         },
         {
             type: "text",
-            question: "<b>Gauntlet Lock 4: Power Accumulation</b><br><i>How it works:</i> A full accumulation run: percent first (15% of the start), then the plain amounts, in order.<br><br><b>Mission:</b> The harbor starts the day with 600 power units. It spends 15% on lights, spends 80 units on motors, then gains 150 units from the wind farm. How many units remain?",
-            answer: "580",
-            explanation: "15% of 600 is 90, so 600 - 90 = 510. Then 510 - 80 = 430, and 430 + 150 = 580 units."
+            question: "<b>Tool: Area of a Triangle</b><br><i>How it works:</i> A triangle is half of a rectangle: base × height ÷ 2. 10 × 4 ÷ 2 = 20.<br><br><b>Mission:</b> A triangular crystal has a base of 10 cm and a height of 4 cm. What is its area in square centimetres?",
+            answer: "20",
+            explanation: "10 × 4 = 40, and half of 40 is 20 square centimetres."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Straight-Line Angles</b><br><i>How it works:</i> Angles on a straight line always add to 180°. 180 − 65 = 115.<br><br><b>Mission:</b> A crystal beam leans on a flat rock, making a 65° angle on one side. What is the angle on the other side of the beam?",
+            options: ["95°", "105°", "115°", "125°"],
+            answer: "115°",
+            explanation: "180 − 65 = 115 degrees."
         },
         {
             type: "text",
-            question: "<b>Gauntlet Lock 5: The Shortfall</b><br><i>How it works:</i> Add the three sources first — the wind is twice the solar, the batteries give half of their sum — then compare with the target.<br><br><b>Mission:</b> The harbor needs 1000 power units. Solar gives 180, wind gives twice the solar, and batteries give half of solar-plus-wind combined. How many units SHORT is the harbor?",
-            answer: "190",
-            explanation: "Wind: 2 x 180 = 360. Solar + wind = 540. Batteries: half of 540 = 270. Total: 180 + 360 + 270 = 810. Shortfall: 1000 - 810 = 190 units."
+            question: "<b>Tool: Volume of a Box</b><br><i>How it works:</i> Volume = length × width × height. 4 × 3 × 2 = 24.<br><br><b>Mission:</b> A treasure chest is 4 dm long, 3 dm wide and 2 dm deep. What is its volume in cubic decimetres?",
+            answer: "24",
+            explanation: "4 × 3 × 2 = 24 cubic decimetres."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Lines of Symmetry</b><br><i>How it works:</i> Fold the shape so both halves match exactly. A square folds 4 ways: across, down, and both diagonals.<br><br><b>Mission:</b> How many lines of symmetry does a square crystal window have?",
+            options: ["2", "4", "6", "8"],
+            answer: "4",
+            explanation: "A square has 4 lines of symmetry: vertical, horizontal, and the two diagonals."
+        },
+
+        // --- CHAMBER 4: CAVE DATA & CHANCE (Questions 20 - 24) ---
+        {
+            type: "text",
+            question: "<b>Tool: The Mean</b><br><i>How it works:</i> Add everything up, then share it equally: (4 + 6 + 8 + 10) ÷ 4 = 28 ÷ 4 = 7.<br><br><b>Mission:</b> Four mine carts carried 4, 6, 8 and 10 gems. What is the mean (average) load per cart?",
+            answer: "7",
+            explanation: "Total is 28 gems, and 28 ÷ 4 carts = 7 per cart."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: The Median</b><br><i>How it works:</i> Line the numbers up in order and pick the one in the middle: 3, 7, 9 → the middle is 7.<br><br><b>Mission:</b> Three crystals weigh 3 g, 9 g and 7 g. What is the median weight?",
+            options: ["3", "6", "7", "9"],
+            answer: "7",
+            explanation: "In order: 3, 7, 9. The middle value is 7."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: The Range</b><br><i>How it works:</i> Range = biggest − smallest. It shows how spread out the numbers are.<br><br><b>Mission:</b> Gem sizes in a pouch are 5, 9, 12 and 17 carats. What is the range of the sizes?",
+            answer: "12",
+            explanation: "17 − 5 = 12 carats."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Probability</b><br><i>How it works:</i> Probability = (ways it can happen) ÷ (all possible results). 3 red out of 5 gems is 3/5.<br><br><b>Mission:</b> A pouch holds 3 red gems and 2 blue gems. Bolt picks one without looking. What is the probability it is red?",
+            options: ["2/5", "3/5", "3/2", "1/5"],
+            answer: "3/5",
+            explanation: "3 red gems out of 5 gems in total gives 3/5."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Reading a Bar Chart</b><br><i>How it works:</i> Read each bar's height, then add: the chart shows Monday 4 gems, Tuesday 7 gems, Wednesday 5 gems.<br><br><b>Mission:</b> Using the bar chart in the Tool line — Monday 4, Tuesday 7, Wednesday 5 — how many gems were mined in the three days altogether?",
+            answer: "16",
+            explanation: "4 + 7 + 5 = 16 gems."
+        },
+
+        // --- CHAMBER 5: PATTERNS & NUMBER SECRETS (Questions 25 - 29) ---
+        {
+            type: "mcq",
+            question: "<b>Tool: Doubling Patterns</b><br><i>How it works:</i> Each term doubles the one before: 5, 10, 20, 40, so next is 40 × 2.<br><br><b>Mission:</b> A magic crystal splits into more crystals every hour: 5, 10, 20, 40… How many are there after the next split?",
+            options: ["60", "70", "80", "100"],
+            answer: "80",
+            explanation: "Each step doubles: 40 × 2 = 80."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: The Gauss Pairing Trick</b><br><i>How it works:</i> Pair the first and last numbers: 1 + 20 = 21, 2 + 19 = 21… there are 10 pairs, and 10 × 21 = 210.<br><br><b>Mission:</b> Crystals are numbered 1 to 20 along a tunnel wall. Use the pairing trick: what is 1 + 2 + 3 + … + 20?",
+            answer: "210",
+            explanation: "10 pairs each summing to 21 gives 10 × 21 = 210."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Prime or Not?</b><br><i>How it works:</i> A prime number has exactly two factors: 1 and itself. But 51 = 3 × 17, so it has extra factors hiding inside.<br><br><b>Mission:</b> A cave door is carved with the claim '51 is a prime number'. Is the claim true?",
+            options: ["True", "False"],
+            answer: "False",
+            explanation: "51 = 3 × 17, so 51 is not prime. The digit trick: 5 + 1 = 6, which divides by 3 — so 51 does too."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Lowest Common Multiple</b><br><i>How it works:</i> List multiples until two lists meet: 4 → 4, 8, 12… and 6 → 6, 12… They first meet at 12.<br><br><b>Mission:</b> One lantern blinks every 4 seconds and another every 6 seconds. They just blinked together. In how many seconds will they blink together again?",
+            answer: "12",
+            explanation: "Multiples of 4: 4, 8, 12. Multiples of 6: 6, 12. First match: 12 seconds."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Greatest Common Factor</b><br><i>How it works:</i> Find the biggest number that divides both: 12's factors include 6, and 18's factors include 6 — nothing bigger fits both.<br><br><b>Mission:</b> What is the greatest common factor (GCF) of 12 and 18?",
+            options: ["3", "4", "6", "12"],
+            answer: "6",
+            explanation: "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. Biggest shared: 6."
+        },
+
+        // --- CHAMBER 6: LOGIC GALLERY (Questions 30 - 34) ---
+        {
+            type: "text",
+            question: "<b>Tool: Mini Sudoku</b><br><i>How it works:</i> Every row, column and 2×2 box needs the numbers 1, 2, 3, 4 exactly once. The grid is:<br>Row 1: 1, 2, 3, ?<br>Row 2: 3, 4, 1, 2<br>Row 3: 2, 1, 4, 3<br>Row 4: 4, 3, 2, 1<br><br><b>Mission:</b> What number belongs in the ? cell in Row 1?",
+            answer: "4",
+            explanation: "Row 1 already has 1, 2 and 3, so the missing number is 4. Its column and box agree."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Cryptarithm</b><br><i>How it works:</i> Each letter is a digit, and different letters are different digits. AB + AB = 84 means 2 × AB = 84, so AB = 84 ÷ 2.<br><br><b>Mission:</b> In the cave code AB + AB = 84, what is the number AB?",
+            answer: "42",
+            explanation: "AB = 84 ÷ 2 = 42, so A = 4 and B = 2 — different digits, as the rule requires."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Careful Logic</b><br><i>How it works:</i> 'Every crystal glows blue' does NOT mean 'everything that glows blue is a crystal'. Other things can glow blue too!<br><br><b>Mission:</b> Every crystal in this cave glows blue. Bolt finds a gem outside the cave that glows blue. Is it CERTAIN that the gem is a cave crystal?",
+            options: ["Yes — it glows blue, so it must be a crystal", "Not certain — other gems can glow blue too", "Yes — all blue things are crystals"],
+            answer: "Not certain — other gems can glow blue too",
+            explanation: "The rule only goes one way: crystals glow blue. A blue glow alone can't prove where the gem came from."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Working Backwards</b><br><i>How it works:</i> Undo each step in reverse: the answer was 26, before adding 6 it was 20, and before doubling it was 10.<br><br><b>Mission:</b> The Crystal Keeper doubled a secret number of gems, then added 6, and got 26. What was the secret number?",
+            answer: "10",
+            explanation: "(26 − 6) ÷ 2 = 20 ÷ 2 = 10. Check forwards: 10 × 2 + 6 = 26."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: The Halving Search</b><br><i>How it works:</i> Guess the middle, then keep only the half that can hold the answer: 16 → 8 → 4 → 2 → 1. Four halvings corner any number from 1 to 16.<br><br><b>Mission:</b> A gem is hidden in one of 16 numbered boxes. Each guess, Bolt is told 'higher' or 'lower'. What is the MOST guesses he could ever need?",
+            options: ["2", "4", "8", "16"],
+            answer: "4",
+            explanation: "Each guess halves the search: 16, 8, 4, 2, 1 — so 4 guesses always corner it."
+        },
+
+        // --- CHAMBER 7: ROBOT MINERS (Questions 35 - 38) ---
+        {
+            type: "mcq",
+            question: "<b>Tool: Binary Switches</b><br><i>How it works:</i> Four switches are worth 8, 4, 2 and 1. Add up only the ON switches: ON, OFF, ON, OFF = 8 + 2 = 10.<br><br><b>Mission:</b> A cave door panel shows switches worth 8, 4, 2, 1 set to ON, OFF, ON, OFF. What number opens the door?",
+            options: ["6", "9", "10", "12"],
+            answer: "10",
+            explanation: "Only the 8 and 2 switches are ON: 8 + 2 = 10."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Grid Navigation</b><br><i>How it works:</i> Track position as (right-steps, up-steps). Right adds to the first number, Up adds to the second.<br><br><b>Mission:</b> A robot miner starts at (0, 0). It moves Right 3, Up 2, then Right 1. Where does it end?",
+            options: ["(3, 2)", "(4, 2)", "(2, 4)", "(4, 3)"],
+            answer: "(4, 2)",
+            explanation: "Right moves: 3 + 1 = 4. Up moves: 2. Final position (4, 2)."
+        },
+        {
+            type: "mcq",
+            question: "<b>Tool: Loops</b><br><i>How it works:</i> A loop repeats its instruction: 'repeat 4 times: add 3' runs the add step 4 times: 3 + 3 + 3 + 3 = 12.<br><br><b>Mission:</b> Bolt's counter starts at 0. The program says: repeat 4 times — add 3. What does the counter show at the end?",
+            options: ["3", "7", "12", "15"],
+            answer: "12",
+            explanation: "4 repeats × 3 = 12."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Debugging a Counter</b><br><i>How it works:</i> Run the program step by step and track the counter: start 5, then +2 = 7, +2 = 9, −3 = 6.<br><br><b>Mission:</b> A buggy program runs: start at 5, add 2, add 2, subtract 3. What number does it end on?",
+            answer: "6",
+            explanation: "5 + 2 = 7, 7 + 2 = 9, 9 − 3 = 6."
+        },
+
+        // --- THE CRYSTAL HEART: FINALE (Questions 39 - 40) ---
+        {
+            type: "text",
+            question: "<b>Tool: Two-Step Treasure Split</b><br><i>How it works:</i> Do one step at a time: 24 gems, give away 1/4 (6), leaving 18; then 18 ÷ 3 bags = 6 per bag.<br><br><b>Mission:</b> Bolt collects 24 gems. He gives 1/4 of them to the Crystal Keeper, then splits the rest equally into 3 bags. How many gems are in each bag?",
+            answer: "6",
+            explanation: "24 − 6 = 18 gems left, and 18 ÷ 3 = 6 per bag."
+        },
+        {
+            type: "text",
+            question: "<b>Tool: Mastermind — The Final Lock</b><br><i>How it works:</i> Use every clue. Guess 8-5 scored: BOTH digits correct, BOTH in the wrong place. So the code uses 8 and 5 — but swapped!<br><br><b>Mission:</b> The Crystal Heart is locked by a 2-digit code. One clue: the guess 8-5 has both digits correct but both in the wrong place. What is the code?",
+            answer: "58",
+            explanation: "The digits are 8 and 5, and both must move: 8 leaves first place, 5 leaves second place. The only arrangement left is 58."
         }
     ]
 };
